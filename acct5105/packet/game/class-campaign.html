@@ -428,215 +428,277 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "acct5105-class-campaign-v4";
+    const STORAGE_KEY = "acct5105-class-campaign-v5";
     const ASSET = "assets/";
 
     const CAST = [
-      { id: "ava", name: "Ava", role: "classmate · holds SLOT", cls: "ava", letter: "A" },
-      { id: "ben", name: "Ben", role: "classmate · trades often", cls: "ben", letter: "B" },
-      { id: "cara", name: "Cara", role: "stranger holder later", cls: "cara", letter: "C" },
-      { id: "team", name: "Team", role: "minter / pauser (banker)", cls: "team", letter: "T" },
-      { id: "ra", name: "RA", role: "floor desk · redemption", cls: "ra", letter: "R" },
+      { id: "ava", name: "Ava", role: "classmate · gets paid in SLOT", cls: "ava", letter: "A" },
+      { id: "ben", name: "Ben", role: "classmate · pays and buys", cls: "ben", letter: "B" },
+      { id: "cara", name: "Cara", role: "stranger holder (not Team)", cls: "cara", letter: "C" },
+      { id: "team", name: "Team", role: "issuer · banker / pauser", cls: "team", letter: "T" },
+      { id: "ra", name: "RA", role: "floor desk · redeems / assures", cls: "ra", letter: "R" },
     ];
 
     const PASSPORT_FIELDS = [
-      { id: "keys", label: "Seed vs address locked in" },
-      { id: "network", label: "Sepolia / no mainnet rule" },
-      { id: "alarms", label: "Mint · cap · pause alarms lived" },
-      { id: "capmath", label: "Cap math fits before Deploy" },
-      { id: "live", label: "Registry + failed-tx honesty" },
-      { id: "bowl", label: "Thin-bowl price intuition" },
-      { id: "boss", label: "Final Project north star named" },
+      { id: "job", label: "Job of the coin named (problem first)" },
+      { id: "custody", label: "Custody + Sepolia rules locked in" },
+      { id: "paths", label: "Gift ≠ sale ≠ wage told apart" },
+      { id: "alarms", label: "Mint · cap · pause as bank controls" },
+      { id: "capmath", label: "Issuance plan fits under the lid" },
+      { id: "circulate", label: "Payment + thin-bowl quote practiced" },
+      { id: "boss", label: "Claim / kill / vouch for Dec 14" },
     ];
 
     const LEVELS = [
       {
-        id: "keys",
-        title: "Locker number vs house key",
-        meta: "Module 1 · MetaMask",
+        id: "job",
+        title: "What job does SLOT do?",
+        meta: "Module 1 · define the coin",
         xp: 15,
-        thumb: "fig-keys.jpg",
-        next: "Tonight: Setup Step 1. Copy your 0x from MetaMask (never the seed).",
+        thumb: "dryer-room.png",
+        next: "A1: name your community problem and the job of the coin before any ticker talk.",
         type: "quiz",
-        words: ["address = locker number", "seed = house key", "wallet ticket"],
+        words: ["problem first", "job of the coin", "not number-go-up"],
         steps: [
           {
-            title: "Someone asks for your seed",
-            scene: "Group chat on the floor: “Paste your recovery phrase so we can fix MetaMask.” Ava looks unsure.",
-            photo: "fig-keys.jpg",
-            photoCap: "Course picture: keys and custody. Public locker number ≠ secret house key.",
-            easy: "Address (0x…) is safe to share on the roster. The seed phrase is never shared.",
-            why: "Module 1: whoever has the seed can empty the locker. Final Project needs a real wallet ticket, not a leaked key.",
-            mix: "“Helpful classmate” is still not allowed to hold your seed.",
-            cast: ["ava", "team"],
+            title: "Sticky notes keep failing",
+            scene: "Dryer bookings vanish from the group chat. RA asks Team for a shared system. Ben says “Let’s launch a token.” Ava says “What job does it do?”",
+            photo: "dryer-room.png",
+            photoCap: "Open · running · broken. One SLOT should mean one dryer slot, not a slogan.",
+            easy: "Start from the broken process (lost bookings). The coin is a tool for that job.",
+            why: "Final Project graders ask for a community problem first. “We want a blockchain” is not a job.",
+            mix: "A ticker and a pitch deck are not the same as a dryer-slot credit.",
+            cast: ["ra", "ben", "ava"],
             choices: [
-              { text: "Paste the seed. They offered to help.", wrong: "Never. Seed = house key. Anyone with it empties the locker." },
-              { text: "Share only my 0x address.", correct: "Yes. Address = locker number (public). Seed stays secret forever." },
-              { text: "Send a screenshot that shows the seed words.", wrong: "A photo of the key is still the key. Keep seeds off screen, chat, and PDF." },
+              { text: "Launch a ticker first; invent the job later.", wrong: "Problem first. Job first. Ticker last." },
+              { text: "Name the job: shared dryer-slot credits with house rules.", correct: "Yes. SLOT’s job is access to a dryer slot under shared rules." },
+              { text: "Promise SLOT will go up so people will use dryers.", wrong: "Price is not the job. Assurance needs a real use." },
             ],
           },
           {
-            title: "Which ticket is MetaMask?",
-            scene: "Three tickets to the same concert. Only one lets Team sign Deploy in Remix.",
-            photo: "fig-three-tickets.jpg",
-            photoCap: "Course picture: wallet vs ETF vs exchange tab: same story, different objects.",
-            easy: "MetaMask = you hold the key. ETF = fund share. Exchange tab = often a company promise.",
-            why: "A3 and the Final Project need a signature from your wallet, not a screenshot of an exchange balance.",
-            mix: "Holding a price chart is not the same as holding the key.",
-            cast: ["team", "ben"],
+            title: "What can an assurer vouch?",
+            scene: "Cara overhears: “SLOT will value the laundry business.” RA shakes her head.",
+            photo: "fig-scrip-jobs.jpg",
+            photoCap: "Course picture: jobs of the coin. Pick one job and keep it honest.",
+            easy: "We can vouch rules, balances, and explorer links. We cannot vouch a housing valuation from classroom SLOT.",
+            why: "Firms hire people who separate mechanism proof from market fairy tales.",
+            mix: "A thin classroom quote is not a fair value opinion on the building.",
+            cast: ["cara", "ra"],
             choices: [
-              { text: "ETF share: a fund holds the key.", wrong: "Useful in markets class; not the key we sign with tonight." },
-              { text: "Exchange app balance: often a company IOU.", wrong: "That can be a promise, not self-custody." },
-              { text: "Wallet (MetaMask): we hold the key.", correct: "Correct. That is the ticket Remix needs." },
+              { text: "Vouch that SLOT prices the dorm’s real estate.", wrong: "That is not what classroom SLOT can prove." },
+              { text: "Vouch the job: slot access, lid, freeze, and on-chain balances.", correct: "Mechanism and balances. Not a listing pitch." },
+              { text: "Skip the job and jump to Remix Deploy.", wrong: "Without a job, Deploy is theater." },
             ],
           },
         ],
       },
       {
-        id: "network",
-        title: "Wrong country on the envelope",
-        meta: "Module 3 setup · Sepolia",
-        xp: 15,
-        thumb: "fig-custody.jpg",
-        next: "Canvas Module 3 → faucet link, then confirm MetaMask shows Sepolia.",
+        id: "custody",
+        title: "Keys, tickets, and the play chain",
+        meta: "Modules 1–3 · custody + Sepolia",
+        xp: 20,
+        thumb: "fig-keys.jpg",
+        next: "Setup: copy your 0x only. MetaMask on Sepolia. Never mainnet.",
         type: "quiz",
-        words: ["Sepolia = play chain", "gas = stamps", "no mainnet"],
+        words: ["address = locker", "seed = house key", "Sepolia = play chain"],
         steps: [
           {
-            title: "Network check",
-            scene: "Ben’s MetaMask says Ethereum Mainnet. The board says Sepolia. RA shakes her head.",
-            photo: "fig-custody.jpg",
-            photoCap: "Wrong network = wrong country on the envelope. Stamps burn in the wrong place.",
-            easy: "Sepolia is the classroom play chain. Ethereum Mainnet is real money. Never for this course.",
-            why: "A mistaken mainnet click can spend real ETH and earns a zero on the project.",
-            mix: "“I’ll just Deploy quickly” is how envelopes go to the wrong country.",
-            cast: ["ben", "ra"],
+            title: "Someone asks for your seed",
+            scene: "Group chat: “Paste your recovery phrase so we can fix MetaMask.” Ava looks unsure.",
+            photo: "fig-keys.jpg",
+            photoCap: "Public locker number ≠ secret house key.",
+            easy: "Address (0x…) is safe on the roster. The seed is never shared.",
+            why: "Whoever has the seed can empty the locker. Final Project needs a real wallet ticket.",
+            mix: "A helpful classmate is still not your custodian.",
+            cast: ["ava", "team"],
             choices: [
-              { text: "Deploy anyway. Gas is cheap enough.", wrong: "Mainnet = real money. Hard rule: never." },
-              { text: "Switch to Sepolia (show test networks if needed).", correct: "Play chain only. Sepolia is our classroom." },
-              { text: "Invent a contract address so A3 looks done.", wrong: "No invented addresses. Honest fail stories beat fake proofs." },
+              { text: "Paste the seed. They offered to help.", wrong: "Never. Seed = house key." },
+              { text: "Share only my 0x address.", correct: "Address = locker number. Seed stays secret." },
+              { text: "Send a screenshot of the seed words.", wrong: "A photo of the key is still the key." },
             ],
           },
           {
-            title: "Empty faucet",
-            scene: "Deploy fails: insufficient funds. Cara has no Sepolia ETH.",
-            photo: "fig-get-coins.jpg",
-            photoCap: "Course picture: how coins (and gas) get into a wallet. Faucet first.",
-            easy: "Faucet = stamp machine for test ETH. Empty faucet → MetaMask says insufficient funds.",
-            why: "On-chain, every attempt costs gas, even failed ones. Colab errors are free; Sepolia is not.",
-            mix: "Jumping to mainnet “because I already have ETH” breaks the hard rule.",
-            cast: ["cara", "team"],
+            title: "Which ticket signs Deploy?",
+            scene: "Three tickets to the same concert. Only one lets Team sign in Remix.",
+            photo: "fig-three-tickets.jpg",
+            photoCap: "Wallet vs ETF vs exchange tab: same story, different objects.",
+            easy: "MetaMask = you hold the key. ETF = fund share. Exchange tab = often a company promise.",
+            why: "A3 and the Final Project need your signature, not a price chart screenshot.",
+            mix: "Holding a balance display is not holding the key.",
+            cast: ["team", "ben"],
             choices: [
-              { text: "Gas is optional if the mint is educational.", wrong: "Every attempt needs stamps." },
-              { text: "Use the class faucet; stay on Sepolia.", correct: "Faucet = stamp machine. Then retry Deploy." },
-              { text: "Switch to mainnet where I already have ETH.", wrong: "Hard rule: no mainnet." },
+              { text: "ETF share: a fund holds the key.", wrong: "Not the key we sign with." },
+              { text: "Exchange app balance: often a company IOU.", wrong: "That can be a promise, not self-custody." },
+              { text: "Wallet (MetaMask): we hold the key.", correct: "That is the ticket Remix needs." },
+            ],
+          },
+          {
+            title: "Wrong country on the envelope",
+            scene: "Ben’s MetaMask says Ethereum Mainnet. The board says Sepolia.",
+            photo: "fig-custody.jpg",
+            photoCap: "Wrong network = wrong country. Stamps burn in the wrong place.",
+            easy: "Sepolia is the classroom play chain. Mainnet is real money. Never for this course.",
+            why: "A mistaken mainnet click can spend real ETH and earns a zero.",
+            mix: "“I’ll Deploy quickly” is how envelopes go to the wrong country.",
+            cast: ["ben", "ra"],
+            choices: [
+              { text: "Deploy anyway. Gas is cheap enough.", wrong: "Mainnet = real money. Hard rule: never." },
+              { text: "Switch to Sepolia (show test networks if needed).", correct: "Play chain only." },
+              { text: "Invent a contract address so A3 looks done.", wrong: "Honest fail stories beat fake proofs." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "paths",
+        title: "Gift ≠ sale ≠ wage",
+        meta: "Module 2 · three ways SLOT arrives",
+        xp: 20,
+        thumb: "fig-get-coins.jpg",
+        next: "A2 issuance table: label gift, booth sale, and wage before you mint.",
+        type: "quiz",
+        words: ["gift = airdrop", "sale = booth", "wage = work pay"],
+        steps: [
+          {
+            title: "Same 50 SLOT, three stories",
+            scene: "Team sends 50 SLOT three times. RA asks Ben to name each story before anyone calls it “revenue.”",
+            photo: "fig-get-coins.jpg",
+            photoCap: "How coins get into wallets: gift, sale, and wage are different objects.",
+            easy: "Gift = free airdrop. Sale = booth buy with CLASSUSD. Wage = pay for work.",
+            why: "Assurance and tax stories break if you mix gift, sale, and wage.",
+            mix: "Calling every inbound transfer “earnings” is a finance fail.",
+            cast: ["ra", "ben", "team"],
+            choices: [
+              { text: "All three are the same: SLOT went up in the wallet.", wrong: "Balances match; the economic story does not." },
+              { text: "Label them: gift airdrop, booth sale, wage for work.", correct: "Three paths. Three stories. Same token, different jobs." },
+              { text: "Only sales matter; ignore gifts and wages.", wrong: "Gifts and wages still need honest labels." },
+            ],
+          },
+          {
+            title: "Which path is the class airdrop?",
+            scene: "Roster night: every roommate gets 200 SLOT for free so they can book dryers. No CLASSUSD changes hands.",
+            photo: "fig-three-tickets.jpg",
+            photoCap: "Airdrop is a gift path. Booth and wage come later.",
+            easy: "Free same-size credit to the roster = gift (airdrop), not a sale.",
+            why: "A2 and A3 premint plans start with gift math, then pool and treasury.",
+            mix: "A gift is not “revenue.” A booth sale is not a gift.",
+            cast: ["ava", "team"],
+            choices: [
+              { text: "Booth sale: they paid CLASSUSD at the desk.", wrong: "No CLASSUSD moved. That is not a sale." },
+              { text: "Wage: they cleaned the laundry room.", wrong: "No work contract here. That is not a wage." },
+              { text: "Gift airdrop: free roster credit for the job of the coin.", correct: "Gift path. Say it that way in the memo." },
+            ],
+          },
+          {
+            title: "RA pays Cara for desk hours",
+            scene: "Cara works the floor desk Sunday. Team mints/pays her 40 SLOT for that work.",
+            photo: "fig-scrip-jobs.jpg",
+            photoCap: "Wage = pay for work. Different assurance story than a gift.",
+            easy: "Payment for work = wage path. Still SLOT, different reason.",
+            why: "Final Project evidence should not call wages “airdrops.”",
+            mix: "If Cara later buys SLOT at the bowl, that buy is a sale, not a wage.",
+            cast: ["cara", "ra", "team"],
+            choices: [
+              { text: "Gift: Cara is on the roster so it is an airdrop.", wrong: "This was pay for desk hours." },
+              { text: "Wage: SLOT paid for work.", correct: "Wage path. Work ↔ pay." },
+              { text: "Sale: Cara bought SLOT with CLASSUSD.", wrong: "No booth buy in this scene." },
             ],
           },
         ],
       },
       {
         id: "alarms",
-        title: "Three alarms on the machine",
-        meta: "Session 5 · operate ClassCoin",
+        title: "Bank controls on the machine",
+        meta: "Session 5 · mint · cap · pause",
         xp: 25,
         thumb: "fig-two-updates.jpg",
-        next: "Canvas → S5 Smart contracts (Colab). Demo first, then YOUR TURN three alarms.",
+        next: "Canvas → S5 Smart contracts (Colab). Cause the three alarms for real.",
         colab: "https://colab.research.google.com/github/salihtutun/salihtutun.github.io/blob/master/acct5105/notebooks/sessions/S05_smart_contracts.ipynb",
         type: "machine",
         words: ["minter = banker", "cap = box lid", "pause = freeze"],
-        easy: "A smart contract is a vending machine: same bad input → same reject.",
-        why: "You practice the alarms in Python before MetaMask pop-ups cost gas.",
+        easy: "Issuance controls are finance controls: who prints, how much, when transfers freeze.",
+        why: "Banks and treasurers care about the same three dials. You practice them before gas costs money.",
         mix: "“Smart” does not mean wise. It only does the if-then you posted.",
         photo: "fig-two-updates.jpg",
-        photoCap: "Transfer = two mailbox updates. Pause freezes those moves.",
+        photoCap: "Transfer = two mailbox updates. Pause freezes those money moves.",
       },
       {
         id: "capmath",
-        title: "Yearbook stickers must fit",
-        meta: "Session 6 · cap math sliders",
+        title: "Issuance must fit the lid",
+        meta: "Session 6 · gift + pool + treasury",
         xp: 20,
-        thumb: "fig-get-coins.jpg",
-        next: "Canvas → S6 Create and airdrop (Colab). Plug your A2 numbers before Remix.",
+        thumb: "fig-ledger.jpg",
+        next: "Canvas → S6 Create and airdrop (Colab). Plug A2 numbers before Remix Premint.",
         colab: "https://colab.research.google.com/github/salihtutun/salihtutun.github.io/blob/master/acct5105/notebooks/sessions/S06_create_and_airdrop.ipynb",
         type: "sliders",
-        words: ["airdrop × N", "pool + treasury", "Premint = cap"],
-        easy: "Planned mint must fit under the lid before anyone clicks Deploy.",
-        why: "Remix Premint is your A2 cap. There is no separate “cap” checkbox that saves a bad plan.",
-        mix: "Secretly raising the lid in Remix is not a fix. Cut airdrop or pool instead.",
+        words: ["gift × N", "pool + treasury", "Premint = cap"],
+        easy: "Your finance plan (gifts + bowl reserve + treasury) must fit under the issuance lid.",
+        why: "Remix Premint is the A2 cap. A bad plan is not fixed by secretly raising the lid.",
+        mix: "Cutting the gift or the pool is a finance choice. Hiding a higher Premint is not.",
         photo: "fig-ledger.jpg",
-        photoCap: "Shared numbers beat private napkins. Cap math is the shared plan.",
+        photoCap: "Shared issuance numbers beat private napkins.",
       },
       {
-        id: "live",
-        title: "Go live without breaking rules",
-        meta: "Session 6 · Remix checklist",
-        xp: 20,
-        thumb: "fig-hash-vs-lock.jpg",
-        next: "Remix: Injected Provider → Sepolia Deploy → paste registry → document one fail.",
-        type: "quiz",
-        words: ["Injected Provider", "contract address = asset", "failed tx = points"],
-        steps: [
-          {
-            title: "Leave the fake chain",
-            scene: "Team finished the Remix VM peek. RA points at Injected Provider.",
-            photo: "fig-hash-vs-lock.jpg",
-            photoCap: "Flight sim (VM) vs live signature (MetaMask). Different doors.",
-            easy: "Remix VM = fake practice chain. Injected Provider = MetaMask signs on Sepolia.",
-            why: "Module 1 (signature) meets Module 3 (posted house rules) only when MetaMask is connected.",
-            mix: "Staying on VM forever never puts an address on the class registry.",
-            cast: ["team", "ra"],
-            choices: [
-              { text: "Stay on Remix VM forever. Safer.", wrong: "VM is the flight sim. Live gate needs Injected Provider." },
-              { text: "Injected Provider: MetaMask, still on Sepolia.", correct: "MetaMask signs. Network still Sepolia." },
-              { text: "Injected Provider on Ethereum Mainnet for credibility.", wrong: "Hard rule: no mainnet." },
-            ],
-          },
-          {
-            title: "A3 points hiding in a failure",
-            scene: "First Deploy pop-up fails. Ben wants to paste a fake 0x. Ava says no.",
-            photo: "fig-scrip-jobs.jpg",
-            photoCap: "Ops honesty is part of the job, same as real assurance work.",
-            easy: "Write one failed-tx story + how you fixed it. Keep the real contract address.",
-            why: "Explorer pages and fail stories feed the Final Project Evidence Passport.",
-            mix: "Invented hashes look fine in a PDF and fall apart on demo day.",
-            cast: ["ava", "ben"],
-            choices: [
-              { text: "Hide it and paste a made-up 0x.", wrong: "Invented addresses are a zero." },
-              { text: "Write the failed-tx story + keep the real address.", correct: "Ops honesty is graded. Explorer = receipt book." },
-              { text: "Skip the registry until after Thanksgiving.", wrong: "Paste network, address, admin now. That seeds the passport." },
-            ],
-          },
-        ],
-      },
-      {
-        id: "bowl",
-        title: "Lemonade bowl moves",
-        meta: "Module 4 preview · thin book",
-        xp: 15,
-        thumb: "fig-scrip-jobs.jpg",
-        next: "After Module 3: Module 4 payments + class AMM (L2 bowl).",
-        type: "bowl",
-        words: ["CLASSUSD = yardstick", "spot vs depth", "thin book"],
-        easy: "The class bowl prices SLOT against CLASSUSD. One small trade can move a shallow pool a lot.",
-        why: "Final Project live proof #3 is a pool quote. Practice reading spot without calling it “the fair value of housing.”",
-        mix: "Classroom volume is not a listing pitch.",
+        id: "circulate",
+        title: "Pay for a slot · then the bowl",
+        meta: "Module 4 · circulate",
+        xp: 25,
+        thumb: "fig-two-updates.jpg",
+        next: "A4 / L2: real class payments and the lemonade bowl on Canvas.",
+        type: "circulate",
+        words: ["payment = settle a job", "bowl buy = sale", "spot ≠ valuation"],
+        easy: "Circulation has two classroom moves: pay someone for a dryer slot, or buy SLOT from the thin bowl.",
+        why: "Final Project live proofs need a payment story and a pool quote, labeled correctly.",
+        mix: "A dryer payment is not a gift. A bowl buy is not a wage.",
         photo: "fig-ledger.jpg",
-        photoCap: "Price on a shared list ≠ proof of a deep market.",
+        photoCap: "Mailbox updates are settlement. The bowl is a shallow market.",
       },
       {
         id: "boss",
-        title: "Boss teaser · Final Project",
-        meta: "Dec 14 · memo + live proofs",
-        xp: 10,
-        thumb: "fig-scrip-jobs.jpg",
-        next: "Assignments → Final Project. Evidence Passport cites A1-A6, not slogans.",
-        type: "say",
-        words: ["one project", "Evidence Passport", "go / partner / pass"],
-        easy: "One Final Project: memo PDF + live proofs the same night. Not separate A7/A8 homework.",
-        why: "Firms hire people who can vouch an address, a stranger holder, a quote, and a kill number.",
-        mix: "A slogan deck with invented hashes fails authenticity.",
+        title: "Claim, kill, and vouch",
+        meta: "Modules 5–7 · decide + Final Project",
+        xp: 20,
+        thumb: "fig-custody.jpg",
+        next: "Assignments → Final Project. Memo PDF 6:15 p.m. Dec 14, then live proofs.",
+        type: "boss",
+        words: ["netting", "kill switch", "Evidence Passport"],
+        easy: "Before demo day: know how claims net, when you freeze or kill, and what you can vouch.",
+        why: "Assurers ask cold questions. Slogans fail. Explorer links and labels win.",
+        mix: "Invented hashes and “token go up” decks fail authenticity.",
         photo: "fig-custody.jpg",
         photoCap: "What can we vouch, and what still needs traditional evidence?",
+        steps: [
+          {
+            title: "Five sticky IOUs",
+            scene: "Ava owes Ben 10, Ben owes Cara 10, Cara owes Ava 10, plus two more cross-IOUs on sticky notes. RA wants fewer on-chain moves.",
+            photo: "fig-ledger.jpg",
+            photoCap: "Netting = fewer settlements for the same economic result.",
+            easy: "Net claims first. Then settle the leftover on-chain. That is finance, not more spam transfers.",
+            why: "A5 / Module 5: netting is how real payment systems stay sane.",
+            mix: "Posting every gross IOU on-chain is not sophistication.",
+            cast: ["ava", "ben", "cara", "ra"],
+            choices: [
+              { text: "Post all five transfers on-chain for “transparency.”", wrong: "Gross spam. Net first." },
+              { text: "Net the claims, then settle what remains.", correct: "Netting is the finance move. Then one clean settle." },
+              { text: "Ignore claims; only the bowl quote matters.", wrong: "Claims are part of the passport story." },
+            ],
+          },
+          {
+            title: "When do we freeze or kill?",
+            scene: "A rumor hits the floor. Ben spam-buys the bowl. Ava yells for a pause. Cara asks if Team should kill the whole system.",
+            photo: "fig-hash-vs-lock.jpg",
+            photoCap: "Pause = freeze transfers. Kill = harder stop. Both are risk tools.",
+            easy: "Pause freezes moves while you investigate. Kill is for a true stop. Neither is a vibe.",
+            why: "A6 / Final Project: name a kill rule you can defend out loud.",
+            mix: "Freezing forever without a rule is not risk management.",
+            cast: ["ben", "ava", "team", "ra"],
+            choices: [
+              { text: "Never pause; markets must always run.", wrong: "Classroom systems need a freeze switch." },
+              { text: "Pause to stop transfers; kill only under a written rule.", correct: "Risk controls with names. Say them on Dec 14." },
+              { text: "Delete the explorer page so nobody panics.", wrong: "Hiding evidence fails assurance." },
+            ],
+          },
+        ],
       },
     ];
 
@@ -646,6 +708,8 @@
       return {
         xp: 0, cleared: {}, step: {}, passport: {}, say: "",
         machineDone: { cap: false, nonMinter: false, pause: false },
+        circulateDone: { paid: false, bought: false, labeled: false },
+        bossStep: 0,
         welcomed: false,
       };
     }
@@ -654,11 +718,15 @@
         let raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
           // migrate quiet progress from v3 so returning players keep XP
-          const legacy = localStorage.getItem("acct5105-class-campaign-v3");
+          const legacy = localStorage.getItem("acct5105-class-campaign-v4")
+            || localStorage.getItem("acct5105-class-campaign-v3");
           if (legacy) {
-            const old = Object.assign(defaultState(), JSON.parse(legacy));
-            old.welcomed = true;
-            return old;
+            // Fresh passport spine (finance). Keep welcomed so we do not re-splash.
+            const old = JSON.parse(legacy);
+            const fresh = defaultState();
+            fresh.welcomed = true;
+            fresh.say = old.say || "";
+            return fresh;
           }
           return defaultState();
         }
@@ -725,11 +793,11 @@
       </figure>`;
     }
     const CAST_LINES = {
-      ava: "I’ll keep my seed off chat. Address only on the roster.",
-      ben: "I trade a lot. Still need the network right before every click.",
-      cara: "I’m not on your team. My balance can still be demo evidence.",
-      team: "We mint under the lid, freeze when needed, paste the real address.",
-      ra: "Cold question: what can you vouch, and with which explorer link?",
+      ava: "Pay me in SLOT for the dryer slot. That is a payment, not a gift.",
+      ben: "I pay for slots and sometimes buy from the bowl. Different stories.",
+      cara: "I’m not on Team. My wage or gift balance can still be demo evidence.",
+      team: "We issue under the lid, label gift/sale/wage, and freeze when needed.",
+      ra: "Cold question: what job does SLOT do, and what can you vouch?",
     };
     function castLine(ids) {
       if (!ids || !ids.length) return "";
@@ -741,7 +809,7 @@
         </div>`).join("")}</div>`;
     }
     function storyChip() {
-      return `<div class="story-chip">Story · Dryer-slot credits (SLOT) on one dorm floor (shape only, not your ticker)</div>`;
+      return `<div class="story-chip">Finance story · SLOT = dryer-slot credit (gift, sale, wage, pay, claim)</div>`;
     }
     function nextCard(level) {
       const link = level.colab
@@ -756,14 +824,14 @@
       host.innerHTML = `<div class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
         <div class="welcome-card">
           <div class="kicker">How to play</div>
-          <h2 id="welcomeTitle">Flight sim before Remix</h2>
+          <h2 id="welcomeTitle">Learn the finance job of SLOT</h2>
           <ol>
-            <li>Clear levels in order. Each one lights a passport row.</li>
-            <li>Quiz levels: pick the best answer. Wrong answers unlock retry.</li>
-            <li>Operate levels: cause the alarms, fit the lid, move the bowl.</li>
-            <li>Keys: <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> choose · <span class="kbd">Enter</span> continue</li>
+            <li>Name the job, then custody rules, then gift ≠ sale ≠ wage.</li>
+            <li>Operate bank controls (mint, lid, freeze) and fit the issuance plan.</li>
+            <li>Circulate: pay for a dryer slot, then watch a thin-bowl sale move the quote.</li>
+            <li>Finish with netting, kill rules, and a sentence you can vouch on Dec 14.</li>
           </ol>
-          <p class="lede" style="margin-bottom:0.85rem">Testnet story only. No seeds. No mainnet. This does not replace Colab or Remix.</p>
+          <p class="lede" style="margin-bottom:0.85rem">Keys <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> · <span class="kbd">Enter</span>. Testnet story only. No seeds. No mainnet.</p>
           <button class="primary" type="button" id="welcomeGo">Start Level 1</button>
         </div>
       </div>`;
@@ -784,14 +852,14 @@
       </div>`;
     }
     const RA_TIPS = {
-      home: "Sticky notes disappear. We need a <em>shared machine</em>: gift credits, a lid, a freeze switch. Then prove it on Sepolia.",
-      keys: "Address is the <em>locker number</em>. Seed is the <em>house key</em>. If it’s on screen, chat, or PDF, you’ve already lost.",
-      network: "Look at the <em>top</em> of MetaMask before every click. Wrong country on the envelope wastes stamps and can earn a zero.",
-      alarms: "Don’t just read the alarms. <em>Cause</em> them. Same three fails you’ll trigger in Colab S5.",
-      capmath: "Say your numbers out loud: airdrop × N + pool + treasury ≤ cap. Remix <em>Premint</em> is that lid.",
-      live: "Injected Provider + Sepolia. A failed pop-up is not shame. Write the story. Invented 0x is a zero.",
-      bowl: "One classroom buy can move a thin bowl a lot. That is <em>mechanism proof</em>, not a listing pitch.",
-      boss: "Dec 14: vouch an address, a stranger holder, a quote, a kill number. Slogans don’t clear cold questions.",
+      home: "SLOT is a <em>finance tool</em> for dryer-slot access: gift it, sell it, pay wages with it, settle claims, freeze when needed.",
+      job: "Problem first. Ask: <em>what job does this coin do?</em> If you only have a ticker, you do not have a project.",
+      custody: "Address = locker number. Seed = house key. Network = Sepolia only. No mainnet. No seed in chat or PDF.",
+      paths: "Same SLOT, three stories: <em>gift</em>, <em>sale</em>, <em>wage</em>. Mixing them breaks the memo.",
+      alarms: "Bank dials: who prints, how much (lid), when money freezes. <em>Cause</em> the three alarms.",
+      capmath: "Issuance plan out loud: gift × N + pool + treasury ≤ cap. Premint <em>is</em> that lid.",
+      circulate: "Pay Ava for a dryer slot (payment). Buy from the bowl (sale). Spot move ≠ housing value.",
+      boss: "Net claims. Name a kill rule. Vouch address, stranger holder, quote. Slogans fail cold questions.",
     };
 
     function renderCastBar() {
@@ -823,8 +891,8 @@
       stage.innerHTML = "";
       const wrap = el(`<div>
         ${storyChip()}
-        <div class="kicker">Play → operate → passport</div>
-        <h1>Help the floor fix dryer chaos with house rules you can vouch</h1>
+        <div class="kicker">Define → issue → circulate → vouch</div>
+        <h1>Use SLOT like a finance tool, not a slogan ticker</h1>
         <figure class="teach-photo">
           <img class="hero-svg" src="${ASSET}dryer-room.png" alt="Laundry room with open, running, and broken dryers priced in SLOT" />
           <figcaption>Open · running · broken (pause / refund). One SLOT = one dryer slot. Sticky notes on the left are the old failed system.</figcaption>
@@ -834,15 +902,15 @@
           <div class="comic">
             <div class="comic-line">
               ${avatar("ra", "lg")}
-              <div class="bubble"><div class="who">RA</div>“Sticky-note bookings keep disappearing. We need shared credits, a lid, and a freeze switch, not another group-chat rumor.”</div>
+              <div class="bubble"><div class="who">RA</div>“Sticky notes fail. We need a coin with a job: gift access, take booth sales, pay wages, settle claims.”</div>
             </div>
             <div class="comic-line">
               ${avatar("team", "lg")}
-              <div class="bubble"><div class="who">Team (you)</div>“We’ll gift SLOT to the roster, keep a bowl vs CLASSUSD, and prove it on Sepolia. Flight sim first.”</div>
+              <div class="bubble"><div class="who">Team (you)</div>“We label every path, keep a lid and a freeze, pay for dryer slots, and prove a thin-bowl quote.”</div>
             </div>
             <div class="comic-line">
               ${avatar("cara", "lg")}
-              <div class="bubble"><div class="who">Cara</div>“If I’m not on your team but I hold SLOT, that stranger balance is demo-day evidence.”</div>
+              <div class="bubble"><div class="who">Cara</div>“My stranger balance is demo evidence. Just don’t call my wage an airdrop.”</div>
             </div>
           </div>
           <figure class="teach-photo" style="margin:0">
@@ -851,9 +919,9 @@
           </figure>
         </div>
         ${explainBlock(
-          "Each level teaches class words with pictures, then makes you click or operate a tiny sim.",
-          "Same arc as the course: keys → posted rules → cap math → live registry → bowl → Final Project.",
-          "This is not a trading game. Win = explain evidence, not “token go up.”"
+          "You learn how SLOT is used in finance: job, gift/sale/wage, bank controls, payment, quote, claim, kill.",
+          "Same arc as the course: define → design paths → create under a lid → circulate → decide → Final Project.",
+          "This is not a trading game. Win = label the money move correctly and vouch evidence."
         )}
         <p class="map-cta" id="mapCta">Your next move is highlighted below.</p>
         <div class="map" id="map"></div>
@@ -909,11 +977,13 @@
       const level = LEVELS[index];
       state.step[level.id] = 0;
       if (level.type === "machine") state.machineDone = { cap: false, nonMinter: false, pause: false };
+      if (level.type === "circulate") state.circulateDone = { paid: false, bought: false, labeled: false };
+      if (level.type === "boss") state.bossStep = 0;
       saveState();
       if (level.type === "machine") return renderMachine(index);
       if (level.type === "sliders") return renderSliders(index);
-      if (level.type === "bowl") return renderBowl(index);
-      if (level.type === "say") return renderSay(index);
+      if (level.type === "circulate") return renderCirculate(index);
+      if (level.type === "boss") return renderBoss(index);
       return renderQuiz(index);
     }
 
@@ -937,10 +1007,10 @@
           <div class="burst">Passport lit</div>
           <h1>Registry-ready</h1>
           <div class="comic" style="margin:1rem 0">
-            <div class="comic-line">${avatar("ra", "lg")}<div class="bubble"><div class="who">RA</div>“Now do it on Sepolia for real. Same words. Real explorer links.”</div></div>
-            <div class="comic-line">${avatar("team", "lg")}<div class="bubble"><div class="who">Team</div>“XP ${state.xp}. Next stop: Canvas Colab → Deploy → Evidence Passport.”</div></div>
+            <div class="comic-line">${avatar("ra", "lg")}<div class="bubble"><div class="who">RA</div>“Now use the same finance words on Sepolia: gift, sale, wage, payment, quote, kill.”</div></div>
+            <div class="comic-line">${avatar("team", "lg")}<div class="bubble"><div class="who">Team</div>“XP ${state.xp}. Next: Canvas Colab → Deploy → Evidence Passport → Dec 14.”</div></div>
           </div>
-          ${nextCard({ next: "Module 3 S5/S6 Colab → registry row → keep filling Final Project." })}
+          ${nextCard({ next: "Keep filling Final Project with labeled paths and explorer links." })}
           <div class="actions"><button class="primary" type="button" id="homeBtn">Back to map</button></div>
         </div>`));
         stage.querySelector("#homeBtn").addEventListener("click", renderHome);
@@ -1098,7 +1168,7 @@
       const root = el(`<div>
         ${storyChip()}
         <div class="kicker">${level.meta}</div>
-        <h2>Operate the vending machine</h2>
+        <h2>Operate the bank dials</h2>
         ${wordsRow(level.words)}
         ${raTip(RA_TIPS.alarms)}
         <p class="scene">Ava and Ben already have 200 SLOT each (gift). Cause each alarm on purpose, same as S5 YOUR TURN.</p>
@@ -1204,10 +1274,10 @@
       const root = el(`<div>
         ${storyChip()}
         <div class="kicker">${level.meta}</div>
-        <h2>Fit the yearbook stickers under the lid</h2>
+        <h2>Fit the issuance plan under the lid</h2>
         ${wordsRow(level.words)}
         ${raTip(RA_TIPS.capmath)}
-        <p class="scene">RA wants every roommate to get the same gift. Team must prove the plan fits before Remix Premint.</p>
+        <p class="scene">Gift airdrop × roster, plus bowl reserve, plus treasury promises. Prove the finance plan fits before Remix Premint.</p>
         ${photoBlock(level.photo, level.photoCap)}
         ${explainBlock(level.easy, level.why, level.mix)}
         <p class="hint-row">Drag until planned ≤ cap. Clear stays locked while you are over the lid.</p>
@@ -1256,46 +1326,72 @@
       nextBtn.addEventListener("click", () => clearLevel(index));
     }
 
-    function renderBowl(index) {
+
+    function renderCirculate(index) {
       const level = LEVELS[index];
-      let spin = 2000, usd = 1000, moved = false;
+      const done = state.circulateDone || { paid: false, bought: false, labeled: false };
+      state.circulateDone = done;
+      let spin = 2000, usd = 1000;
+      const bals = { Ava: 200, Ben: 200, Cara: 50 };
       const stage = document.getElementById("stage");
       stage.innerHTML = "";
       const root = el(`<div>
         ${storyChip()}
         <div class="kicker">${level.meta}</div>
-        <h2>Thin lemonade bowl</h2>
+        <h2>Circulate SLOT like money with a job</h2>
         ${wordsRow(level.words)}
-        ${raTip(RA_TIPS.bowl)}
-        <p class="scene">Ben buys 100 SLOT from the class bowl. Cara watches the spot jump. Classroom depth, not a housing valuation.</p>
+        ${raTip(RA_TIPS.circulate)}
+        <p class="scene">First pay for a dryer slot (payment). Then buy from the thin bowl (sale). Label each move.</p>
         ${photoBlock(level.photo, level.photoCap)}
-        ${explainBlock(level.easy, level.why, level.mix)}
+        ${explainBlock(level.easy, level.why, level.mix, false)}
+        <ul class="quest" id="quests">
+          <li data-q="paid"><strong>1.</strong> Payment: Ben pays Ava 6 SLOT for a dryer slot</li>
+          <li data-q="bought"><strong>2.</strong> Sale: Ben buys 100 SLOT from the class bowl</li>
+          <li data-q="labeled"><strong>3.</strong> Label: say which move was the payment</li>
+        </ul>
+        <p class="hint-row">Done: <span class="quest-count" id="questCount">0 / 3</span></p>
+        <div class="machine" style="margin-bottom:0.85rem">
+          <div class="meta" style="margin-bottom:0.45rem">Mailboxes (payment)</div>
+          <div class="mailboxes" id="mailboxes"></div>
+          <div class="tool-row">
+            <button class="tool-btn okish" type="button" id="payBtn">Ben pays Ava · 6 SLOT (dryer)</button>
+          </div>
+          <div class="log" id="payLog">Payment = settle a real job between two people.</div>
+        </div>
         <div class="machine">
           <div class="meta" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.45rem">
-            ${avatar("ben", "sm")} buys · ${avatar("cara", "sm")} watches quote
+            ${avatar("ben", "sm")} bowl buy · ${avatar("cara", "sm")} watches quote
           </div>
           <div class="mailboxes">
-            <div><span>SLOT in bowl</span><strong id="spinAmt">${spin}</strong></div>
-            <div><span>CLASSUSD in bowl</span><strong id="usdAmt">${usd}</strong></div>
-            <div><span>Spot (CLASSUSD / SLOT)</span><strong id="spot">. </strong></div>
+            <div><span>SLOT in bowl</span><strong id="spinAmt">2000</strong></div>
+            <div><span>CLASSUSD in bowl</span><strong id="usdAmt">1000</strong></div>
+            <div><span>Spot (CLASSUSD / SLOT)</span><strong id="spot">0.5000</strong></div>
           </div>
           <div class="bowl-viz"><div class="spin" id="spinBar"></div><div class="usd" id="usdBar"></div></div>
           <div class="tool-row">
-            <button class="tool-btn" type="button" id="buy">Ben buys 100 SLOT</button>
-            <button class="tool-btn" type="button" id="resetBowl">Reset bowl</button>
+            <button class="tool-btn" type="button" id="buyBtn">Ben buys 100 SLOT (bowl sale)</button>
           </div>
-          <div class="log" id="log">Spot starts near 0.50. One classroom trade moves it.</div>
+          <div class="log" id="bowlLog">Bowl buy = sale into a thin book. Spot ≠ dorm valuation.</div>
         </div>
+        <div class="choices" id="labelChoices" style="margin-top:0.85rem"></div>
+        <div class="feedback" id="feedback" role="status"></div>
         <div class="actions sticky-actions">
           <button class="ghost" type="button" id="backMap">Map</button>
-          <button class="primary" type="button" id="nextBtn" disabled>I saw the quote move. Clear</button>
+          <button class="primary" type="button" id="nextBtn" disabled>Clear level</button>
         </div>
         ${nextCard(level)}
       </div>`);
       stage.appendChild(root);
       wireTeachToggle(root);
       const nextBtn = root.querySelector("#nextBtn");
-      function paint(msg) {
+      const feedback = root.querySelector("#feedback");
+
+      function paintMail() {
+        root.querySelector("#mailboxes").innerHTML = Object.keys(bals).map((n) => `
+          <div><span class="who">${avatar(n.toLowerCase(), "sm")}<span>${n}</span></span><strong>${bals[n]}</strong></div>
+        `).join("");
+      }
+      function paintBowl(msg) {
         const spot = usd / spin;
         root.querySelector("#spinAmt").textContent = spin.toFixed(2);
         root.querySelector("#usdAmt").textContent = usd.toFixed(2);
@@ -1303,48 +1399,150 @@
         const total = spin + usd;
         root.querySelector("#spinBar").style.width = (100 * spin / total) + "%";
         root.querySelector("#usdBar").style.width = (100 * usd / total) + "%";
-        if (msg) { const log = root.querySelector("#log"); log.className = "log good"; log.textContent = msg; }
-        nextBtn.disabled = !moved;
+        if (msg) {
+          const log = root.querySelector("#bowlLog");
+          log.className = "log good";
+          log.textContent = msg;
+        }
       }
-      root.querySelector("#buy").addEventListener("click", () => {
+      function paintQuests() {
+        ["paid", "bought", "labeled"].forEach((q) => {
+          const li = root.querySelector(`[data-q="${q}"]`);
+          if (li && done[q]) li.classList.add("done");
+        });
+        const n = ["paid", "bought", "labeled"].filter((q) => done[q]).length;
+        root.querySelector("#questCount").textContent = `${n} / 3`;
+        nextBtn.disabled = !(done.paid && done.bought && done.labeled);
+        saveState();
+      }
+
+      paintMail();
+      paintBowl();
+      paintQuests();
+
+      root.querySelector("#payBtn").addEventListener("click", () => {
+        if (bals.Ben < 6) return;
+        bals.Ben -= 6;
+        bals.Ava += 6;
+        done.paid = true;
+        root.querySelector("#payLog").className = "log good";
+        root.querySelector("#payLog").textContent = "Payment settled. Ben −6 · Ava +6. Explorer would show two mailbox updates.";
+        paintMail();
+        paintQuests();
+      });
+      root.querySelector("#buyBtn").addEventListener("click", () => {
         const k = spin * usd; const buy = 100;
         if (buy >= spin - 1) return;
         const newSpin = spin - buy; const newUsd = k / newSpin;
         const spent = newUsd - usd; const oldSpot = usd / spin;
-        spin = newSpin; usd = newUsd; moved = true;
+        spin = newSpin; usd = newUsd;
+        done.bought = true;
         const pct = ((usd / spin) / oldSpot - 1) * 100;
-        paint(`Ben spent ~${spent.toFixed(2)} CLASSUSD. Spot ${oldSpot.toFixed(4)} → ${(usd / spin).toFixed(4)} (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%). Thin book moves fast.`);
+        paintBowl(`Sale in the bowl: Ben spent ~${spent.toFixed(2)} CLASSUSD. Spot ${oldSpot.toFixed(4)} → ${(usd / spin).toFixed(4)} (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%).`);
+        paintQuests();
       });
-      root.querySelector("#resetBowl").addEventListener("click", () => {
-        spin = 2000; usd = 1000; moved = false; paint("Bowl reset.");
-        root.querySelector("#log").className = "log";
+
+      const labels = shuffle([
+        { text: "The dryer transfer was a payment (circulation). The bowl fill-up was a sale.", correct: "Yes. Payment settles a job between people. Bowl buy is a sale into a thin market." },
+        { text: "Both moves were gifts because SLOT is free in class.", wrong: "Balances can look similar. The economic stories differ." },
+        { text: "The bowl buy was a wage for Cara’s desk hours.", wrong: "No work was paid in the bowl scene. That was a sale." },
+      ]);
+      const box = root.querySelector("#labelChoices");
+      labels.forEach((c) => {
+        const b = el(`<button class="choice" type="button">${c.text}</button>`);
+        b.addEventListener("click", () => {
+          if (done.labeled) return;
+          if (!done.paid || !done.bought) {
+            feedback.className = "feedback show bad";
+            feedback.textContent = "Do the payment and the bowl sale first, then label them.";
+            return;
+          }
+          if (c.correct) {
+            b.classList.add("correct");
+            feedback.className = "feedback show ok";
+            feedback.textContent = c.correct;
+            done.labeled = true;
+            [...box.children].forEach((n) => (n.disabled = true));
+            paintQuests();
+          } else {
+            b.classList.add("wrong");
+            feedback.className = "feedback show bad";
+            feedback.textContent = c.wrong + " Try another.";
+            setTimeout(() => { b.classList.remove("wrong"); b.disabled = false; feedback.className = "feedback"; }, 1100);
+            b.disabled = true;
+          }
+        });
+        box.appendChild(b);
       });
-      paint();
+
       root.querySelector("#backMap").addEventListener("click", renderHome);
       nextBtn.addEventListener("click", () => clearLevel(index));
     }
 
-    function renderSay(index) {
+    function renderBoss(index) {
       const level = LEVELS[index];
+      const stepIndex = state.step[level.id] || 0;
+      if (stepIndex < level.steps.length) {
+        // reuse quiz UI for claim / kill, then advance into say
+        const stage = document.getElementById("stage");
+        const step = level.steps[stepIndex];
+        const dots = level.steps.map((_, i) =>
+          `<div class="dot ${i < stepIndex ? "done" : i === stepIndex ? "on" : ""}"></div>`
+        ).join("") + `<div class="dot"></div>`;
+        stage.innerHTML = "";
+        const root = el(`<div>
+          ${storyChip()}
+          <div class="kicker">${level.meta} · scene ${stepIndex + 1}/${level.steps.length + 1}</div>
+          <h2>${step.title}</h2>
+          <div class="progress">${dots}</div>
+          ${wordsRow(level.words)}
+          ${raTip(RA_TIPS.boss)}
+          <p class="scene">${step.scene}</p>
+          ${castLine(step.cast)}
+          ${photoBlock(step.photo, step.photoCap)}
+          <p class="hint-row">Finance decision. Keys <span class="kbd">1</span> / <span class="kbd">2</span> / <span class="kbd">3</span>.</p>
+          <div class="choices" id="choices"></div>
+          <div class="feedback" id="feedback" role="status"></div>
+          ${explainBlock(step.easy, step.why, step.mix, false)}
+          <div class="actions sticky-actions">
+            <button class="ghost" type="button" id="backMap">Map</button>
+            <button class="primary" type="button" id="nextBtn" disabled>Continue</button>
+          </div>
+        </div>`);
+        stage.appendChild(root);
+        wireTeachToggle(root);
+        wireChoices(root, step, () => {
+          if (root._cleanupKeys) root._cleanupKeys();
+          state.step[level.id] = stepIndex + 1;
+          saveState();
+          renderBoss(index);
+        });
+        root.querySelector("#backMap").addEventListener("click", () => {
+          if (root._cleanupKeys) root._cleanupKeys();
+          renderHome();
+        });
+        return;
+      }
+
       const stage = document.getElementById("stage");
       stage.innerHTML = "";
       const root = el(`<div>
         ${storyChip()}
-        <div class="kicker">${level.meta}</div>
+        <div class="kicker">${level.meta} · vouch</div>
         <h2>Say what you will vouch</h2>
         ${wordsRow(level.words)}
         ${raTip(RA_TIPS.boss)}
-        <p class="scene">Dec 14: memo at 6:15, then live proofs. Type one sentence an assurer would accept.</p>
+        <p class="scene">Dec 14: memo at 6:15 p.m., then live proofs. One sentence an assurer would accept. Use finance words.</p>
         ${photoBlock(level.photo, level.photoCap)}
-        ${explainBlock(level.easy, level.why, level.mix)}
+        ${explainBlock(level.easy, level.why, level.mix, false)}
         <div class="comic" style="margin-bottom:0.85rem">
-          <div class="comic-line">${avatar("ra")}<div class="bubble"><div class="who">RA (cold question)</div>“Point to the stranger holder. How do we know they are not on your team?”</div></div>
+          <div class="comic-line">${avatar("ra")}<div class="bubble"><div class="who">RA (cold question)</div>“Point to the stranger holder. Was their SLOT a gift, a sale, or a wage? How do we know?”</div></div>
         </div>
         <div class="saybox">
-          <label for="say"><strong>Your sentence</strong> (use evidence words)</label>
-          <textarea id="say" placeholder="e.g. We vouch our Sepolia registry address, Cara holding a gift balance, the bowl quote, and one kill number, not a slogan deck.">${state.say || ""}</textarea>
+          <label for="say"><strong>Your sentence</strong> (job + path or payment + evidence)</label>
+          <textarea id="say" placeholder="e.g. We vouch SLOT’s dryer-slot job, Cara’s wage balance on Sepolia, one payment receipt, the bowl quote, and our kill rule.">${state.say || ""}</textarea>
         </div>
-        <div class="feedback" id="feedback"></div>
+        <div class="feedback" id="feedback" role="status"></div>
         <div class="actions sticky-actions">
           <button class="ghost" type="button" id="backMap">Map</button>
           <button class="primary" type="button" id="nextBtn">Save + clear level</button>
@@ -1356,21 +1554,23 @@
       const feedback = root.querySelector("#feedback");
       root.querySelector("#backMap").addEventListener("click", renderHome);
       root.querySelector("#nextBtn").addEventListener("click", () => {
-        const text = root.querySelector("#say").value.trim();
-        if (text.length < 24) {
+        const textV = root.querySelector("#say").value.trim();
+        if (textV.length < 28) {
           feedback.className = "feedback show bad";
-          feedback.textContent = "Write a real sentence with evidence words.";
+          feedback.textContent = "Write a real sentence with finance + evidence words.";
           return;
         }
-        const lower = text.toLowerCase();
-        const ok = ["address", "registry", "holder", "balance", "quote", "pool", "kill", "passport", "explorer", "sep"]
+        const lower = textV.toLowerCase();
+        const finance = ["gift", "sale", "wage", "pay", "payment", "job", "claim", "net", "kill", "bowl", "quote"]
           .some((w) => lower.includes(w));
-        if (!ok) {
+        const evidence = ["address", "registry", "holder", "balance", "explorer", "sep", "passport", "0x"]
+          .some((w) => lower.includes(w));
+        if (!finance || !evidence) {
           feedback.className = "feedback show bad";
-          feedback.textContent = "Name evidence (address / holder / quote / kill / passport).";
+          feedback.textContent = "Include a finance word (job / gift / sale / wage / payment / kill / quote) and evidence (address / holder / explorer).";
           return;
         }
-        state.say = text;
+        state.say = textV;
         saveState();
         clearLevel(index);
       });
@@ -1379,6 +1579,7 @@
     renderCastBar();
     renderPassport();
     renderHome();
+
   </script>
 </body>
 </html>
