@@ -327,22 +327,108 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: none; }
     }
+
+    .top-links { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .top-links a {
+      font-size: 0.82rem; font-weight: 600; color: var(--ink); text-decoration: none;
+      border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+    }
+    .top-links a:hover { border-color: rgba(155, 28, 28, 0.35); }
+    .campaign-bar {
+      height: 8px; border-radius: 999px; background: rgba(20,17,15,0.1);
+      overflow: hidden; margin: 0.35rem 0 0.15rem;
+    }
+    .campaign-bar > span {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.45s ease;
+    }
+    .campaign-bar-lab {
+      font-size: 0.75rem; color: var(--muted); font-weight: 600;
+    }
+    .welcome {
+      position: fixed; inset: 0; z-index: 40;
+      background: rgba(20, 17, 15, 0.45);
+      display: grid; place-items: center; padding: 1rem;
+      animation: tipIn 0.35s ease;
+    }
+    .welcome-card {
+      max-width: 32rem; width: 100%;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 1.25rem; box-shadow: var(--shadow);
+      padding: 1.35rem 1.4rem;
+    }
+    .welcome-card ol { margin: 0.6rem 0 1rem; padding-left: 1.2rem; color: var(--ink); line-height: 1.45; }
+    .welcome-card li { margin: 0.35rem 0; }
+    .kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem; background: #fff; border: 1px solid var(--line);
+      border-radius: 0.35rem; padding: 0.1rem 0.35rem;
+    }
+    .celebrate {
+      text-align: center; padding: 0.5rem 0 0.25rem;
+    }
+    .celebrate .burst {
+      font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--ok); letter-spacing: -0.03em;
+      animation: tipIn 0.4s ease;
+    }
+    .xp-pop {
+      display: inline-block; margin-top: 0.35rem;
+      background: var(--ok-soft); color: var(--ok); font-weight: 700;
+      border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.95rem;
+    }
+    .teach-toggle {
+      font: inherit; font-size: 0.82rem; font-weight: 600;
+      border: 1px dashed rgba(155,28,28,0.35); background: #fff;
+      border-radius: 999px; padding: 0.4rem 0.8rem; cursor: pointer; color: var(--ink);
+      margin: 0.35rem 0 0.55rem;
+    }
+    .teach-toggle[aria-expanded="false"] + .explain { display: none; }
+    .hint-row {
+      font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem;
+    }
+    .actions.sticky-actions {
+      position: sticky; bottom: 0.5rem; z-index: 5;
+      background: linear-gradient(180deg, transparent, var(--card) 28%);
+      padding-top: 0.75rem; padding-bottom: 0.15rem;
+    }
+    .choice .keyhint {
+      float: right; opacity: 0.45; font-size: 0.75rem; font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .quest-count { font-weight: 700; color: var(--ink); }
+    .map-cta {
+      margin: 0.85rem 0 0.35rem; font-size: 0.9rem; font-weight: 600; color: var(--accent-deep);
+    }
   </style>
 </head>
 <body>
   <div class="shell">
     <div class="topbar">
       <div class="brand">ACCT 5105 · <span>Class Campaign</span></div>
-      <div class="xp" id="xpPill">XP 0</div>
+      <div class="top-links">
+        <a href="../index.html">Course home</a>
+        <a href="cast-sheet.html">Cast sheet</a>
+        <div class="xp" id="xpPill">XP 0</div>
+      </div>
     </div>
+    <div class="topbar" style="padding-top:0">
+      <div style="flex:1;min-width:12rem">
+        <div class="campaign-bar-lab" id="campaignLab">Campaign 0 / 7</div>
+        <div class="campaign-bar" aria-hidden="true"><span id="campaignFill"></span></div>
+      </div>
+    </div>
+    <div id="welcomeHost"></div>
     <div class="cast-bar" id="castBar" aria-label="Characters"></div>
     <main class="stage" id="stage"></main>
     <aside class="passport" id="passport"></aside>
-    <p class="foot">ACCT 5105 Class Campaign · testnet story only · no seeds · no mainnet · flight sim before Remix</p>
+    <p class="foot">ACCT 5105 Class Campaign · testnet story only · no seeds · no mainnet · flight sim before Remix · progress saved in this browser</p>
   </div>
 
   <script>
-    const STORAGE_KEY = "acct5105-class-campaign-v3";
+    const STORAGE_KEY = "acct5105-class-campaign-v4";
     const ASSET = "assets/";
 
     const CAST = [
@@ -370,7 +456,7 @@
         meta: "Module 1 · MetaMask",
         xp: 15,
         thumb: "fig-keys.jpg",
-        next: "Tonight: Setup Step 1 — copy your 0x from MetaMask (never the seed).",
+        next: "Tonight: Setup Step 1. Copy your 0x from MetaMask (never the seed).",
         type: "quiz",
         words: ["address = locker number", "seed = house key", "wallet ticket"],
         steps: [
@@ -384,7 +470,7 @@
             mix: "“Helpful classmate” is still not allowed to hold your seed.",
             cast: ["ava", "team"],
             choices: [
-              { text: "Paste the seed — they offered to help.", wrong: "Never. Seed = house key. Anyone with it empties the locker." },
+              { text: "Paste the seed. They offered to help.", wrong: "Never. Seed = house key. Anyone with it empties the locker." },
               { text: "Share only my 0x address.", correct: "Yes. Address = locker number (public). Seed stays secret forever." },
               { text: "Send a screenshot that shows the seed words.", wrong: "A photo of the key is still the key. Keep seeds off screen, chat, and PDF." },
             ],
@@ -393,15 +479,15 @@
             title: "Which ticket is MetaMask?",
             scene: "Three tickets to the same concert. Only one lets Team sign Deploy in Remix.",
             photo: "fig-three-tickets.jpg",
-            photoCap: "Course picture: wallet vs ETF vs exchange tab — same story, different objects.",
+            photoCap: "Course picture: wallet vs ETF vs exchange tab: same story, different objects.",
             easy: "MetaMask = you hold the key. ETF = fund share. Exchange tab = often a company promise.",
             why: "A3 and the Final Project need a signature from your wallet, not a screenshot of an exchange balance.",
             mix: "Holding a price chart is not the same as holding the key.",
             cast: ["team", "ben"],
             choices: [
-              { text: "ETF share — a fund holds the key.", wrong: "Useful in markets class; not the key we sign with tonight." },
-              { text: "Exchange app balance — often a company IOU.", wrong: "That can be a promise, not self-custody." },
-              { text: "Wallet (MetaMask) — we hold the key.", correct: "Correct. That is the ticket Remix needs." },
+              { text: "ETF share: a fund holds the key.", wrong: "Useful in markets class; not the key we sign with tonight." },
+              { text: "Exchange app balance: often a company IOU.", wrong: "That can be a promise, not self-custody." },
+              { text: "Wallet (MetaMask): we hold the key.", correct: "Correct. That is the ticket Remix needs." },
             ],
           },
         ],
@@ -421,12 +507,12 @@
             scene: "Ben’s MetaMask says Ethereum Mainnet. The board says Sepolia. RA shakes her head.",
             photo: "fig-custody.jpg",
             photoCap: "Wrong network = wrong country on the envelope. Stamps burn in the wrong place.",
-            easy: "Sepolia is the classroom play chain. Ethereum Mainnet is real money — never for this course.",
+            easy: "Sepolia is the classroom play chain. Ethereum Mainnet is real money. Never for this course.",
             why: "A mistaken mainnet click can spend real ETH and earns a zero on the project.",
             mix: "“I’ll just Deploy quickly” is how envelopes go to the wrong country.",
             cast: ["ben", "ra"],
             choices: [
-              { text: "Deploy anyway — gas is cheap enough.", wrong: "Mainnet = real money. Hard rule: never." },
+              { text: "Deploy anyway. Gas is cheap enough.", wrong: "Mainnet = real money. Hard rule: never." },
               { text: "Switch to Sepolia (show test networks if needed).", correct: "Play chain only. Sepolia is our classroom." },
               { text: "Invent a contract address so A3 looks done.", wrong: "No invented addresses. Honest fail stories beat fake proofs." },
             ],
@@ -437,7 +523,7 @@
             photo: "fig-get-coins.jpg",
             photoCap: "Course picture: how coins (and gas) get into a wallet. Faucet first.",
             easy: "Faucet = stamp machine for test ETH. Empty faucet → MetaMask says insufficient funds.",
-            why: "On-chain, every attempt costs gas — even failed ones. Colab errors are free; Sepolia is not.",
+            why: "On-chain, every attempt costs gas, even failed ones. Colab errors are free; Sepolia is not.",
             mix: "Jumping to mainnet “because I already have ETH” breaks the hard rule.",
             cast: ["cara", "team"],
             choices: [
@@ -455,6 +541,7 @@
         xp: 25,
         thumb: "fig-two-updates.jpg",
         next: "Canvas → S5 Smart contracts (Colab). Demo first, then YOUR TURN three alarms.",
+        colab: "https://colab.research.google.com/github/salihtutun/salihtutun.github.io/blob/master/acct5105/notebooks/sessions/S05_smart_contracts.ipynb",
         type: "machine",
         words: ["minter = banker", "cap = box lid", "pause = freeze"],
         easy: "A smart contract is a vending machine: same bad input → same reject.",
@@ -470,11 +557,12 @@
         xp: 20,
         thumb: "fig-get-coins.jpg",
         next: "Canvas → S6 Create and airdrop (Colab). Plug your A2 numbers before Remix.",
+        colab: "https://colab.research.google.com/github/salihtutun/salihtutun.github.io/blob/master/acct5105/notebooks/sessions/S06_create_and_airdrop.ipynb",
         type: "sliders",
         words: ["airdrop × N", "pool + treasury", "Premint = cap"],
         easy: "Planned mint must fit under the lid before anyone clicks Deploy.",
         why: "Remix Premint is your A2 cap. There is no separate “cap” checkbox that saves a bad plan.",
-        mix: "Secretly raising the lid in Remix is not a fix — cut airdrop or pool instead.",
+        mix: "Secretly raising the lid in Remix is not a fix. Cut airdrop or pool instead.",
         photo: "fig-ledger.jpg",
         photoCap: "Shared numbers beat private napkins. Cap math is the shared plan.",
       },
@@ -498,8 +586,8 @@
             mix: "Staying on VM forever never puts an address on the class registry.",
             cast: ["team", "ra"],
             choices: [
-              { text: "Stay on Remix VM forever — safer.", wrong: "VM is the flight sim. Live gate needs Injected Provider." },
-              { text: "Injected Provider — MetaMask, still on Sepolia.", correct: "MetaMask signs. Network still Sepolia." },
+              { text: "Stay on Remix VM forever. Safer.", wrong: "VM is the flight sim. Live gate needs Injected Provider." },
+              { text: "Injected Provider: MetaMask, still on Sepolia.", correct: "MetaMask signs. Network still Sepolia." },
               { text: "Injected Provider on Ethereum Mainnet for credibility.", wrong: "Hard rule: no mainnet." },
             ],
           },
@@ -507,7 +595,7 @@
             title: "A3 points hiding in a failure",
             scene: "First Deploy pop-up fails. Ben wants to paste a fake 0x. Ava says no.",
             photo: "fig-scrip-jobs.jpg",
-            photoCap: "Ops honesty is part of the job — same as real assurance work.",
+            photoCap: "Ops honesty is part of the job, same as real assurance work.",
             easy: "Write one failed-tx story + how you fixed it. Keep the real contract address.",
             why: "Explorer pages and fail stories feed the Final Project Evidence Passport.",
             mix: "Invented hashes look fine in a PDF and fall apart on demo day.",
@@ -515,7 +603,7 @@
             choices: [
               { text: "Hide it and paste a made-up 0x.", wrong: "Invented addresses are a zero." },
               { text: "Write the failed-tx story + keep the real address.", correct: "Ops honesty is graded. Explorer = receipt book." },
-              { text: "Skip the registry until after Thanksgiving.", wrong: "Paste network, address, admin now — passport seed." },
+              { text: "Skip the registry until after Thanksgiving.", wrong: "Paste network, address, admin now. That seeds the passport." },
             ],
           },
         ],
@@ -530,7 +618,7 @@
         type: "bowl",
         words: ["CLASSUSD = yardstick", "spot vs depth", "thin book"],
         easy: "The class bowl prices SLOT against CLASSUSD. One small trade can move a shallow pool a lot.",
-        why: "Final Project live proof #3 is a pool quote — practice reading spot without calling it “the fair value of housing.”",
+        why: "Final Project live proof #3 is a pool quote. Practice reading spot without calling it “the fair value of housing.”",
         mix: "Classroom volume is not a listing pitch.",
         photo: "fig-ledger.jpg",
         photoCap: "Price on a shared list ≠ proof of a deep market.",
@@ -541,14 +629,14 @@
         meta: "Dec 14 · memo + live proofs",
         xp: 10,
         thumb: "fig-scrip-jobs.jpg",
-        next: "Assignments → Final Project. Evidence Passport cites A1–A6 — not slogans.",
+        next: "Assignments → Final Project. Evidence Passport cites A1-A6, not slogans.",
         type: "say",
         words: ["one project", "Evidence Passport", "go / partner / pass"],
         easy: "One Final Project: memo PDF + live proofs the same night. Not separate A7/A8 homework.",
         why: "Firms hire people who can vouch an address, a stranger holder, a quote, and a kill number.",
         mix: "A slogan deck with invented hashes fails authenticity.",
         photo: "fig-custody.jpg",
-        photoCap: "What can we vouch — and what still needs traditional evidence?",
+        photoCap: "What can we vouch, and what still needs traditional evidence?",
       },
     ];
 
@@ -558,19 +646,34 @@
       return {
         xp: 0, cleared: {}, step: {}, passport: {}, say: "",
         machineDone: { cap: false, nonMinter: false, pause: false },
+        welcomed: false,
       };
     }
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          // migrate quiet progress from v3 so returning players keep XP
+          const legacy = localStorage.getItem("acct5105-class-campaign-v3");
+          if (legacy) {
+            const old = Object.assign(defaultState(), JSON.parse(legacy));
+            old.welcomed = true;
+            return old;
+          }
+          return defaultState();
+        }
         return Object.assign(defaultState(), JSON.parse(raw));
       } catch { return defaultState(); }
     }
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       const n = Object.keys(state.cleared).length;
-      document.getElementById("xpPill").textContent = `XP ${state.xp} · ${n}/${LEVELS.length} cleared`;
+      const xpPill = document.getElementById("xpPill");
+      if (xpPill) xpPill.textContent = `XP ${state.xp} · ${n}/${LEVELS.length} cleared`;
+      const lab = document.getElementById("campaignLab");
+      const fill = document.getElementById("campaignFill");
+      if (lab) lab.textContent = `Campaign ${n} / ${LEVELS.length}`;
+      if (fill) fill.style.width = `${(100 * n) / LEVELS.length}%`;
       renderPassport();
     }
     function isUnlocked(i) { return i === 0 || !!state.cleared[LEVELS[i - 1].id]; }
@@ -587,34 +690,89 @@
       if (!words || !words.length) return "";
       return `<div class="words">${words.map((w) => `<i>${w}</i>`).join("")}</div>`;
     }
-    function explainBlock(easy, why, mix) {
-      return `<div class="explain">
-        <div class="explain-card easy"><div class="label">Easy</div>${easy}</div>
-        <div class="explain-card why"><div class="label">Why it matters</div>${why}</div>
-        <div class="explain-card mix"><div class="label">Common mix-up</div>${mix}</div>
-      </div>`;
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function explainBlock(easy, why, mix, open) {
+      const expanded = open === false ? "false" : "true";
+      return `<button class="teach-toggle" type="button" aria-expanded="${expanded}">${expanded === "true" ? "Hide" : "Show"} Easy · Why · Mix-up</button>
+        <div class="explain">
+          <div class="explain-card easy"><div class="label">Easy</div>${easy}</div>
+          <div class="explain-card why"><div class="label">Why it matters</div>${why}</div>
+          <div class="explain-card mix"><div class="label">Common mix-up</div>${mix}</div>
+        </div>`;
+    }
+    function wireTeachToggle(root) {
+      root.querySelectorAll(".teach-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+          btn.textContent = open ? "Show Easy · Why · Mix-up" : "Hide Easy · Why · Mix-up";
+        });
+      });
     }
     function photoBlock(src, cap) {
       if (!src) return "";
+      const alt = (cap || "Course figure").replace(/"/g, "&quot;");
       return `<figure class="teach-photo">
-        <img src="${ASSET}${src}" alt="" />
+        <img src="${ASSET}${src}" alt="${alt}" loading="lazy" />
         <figcaption>${cap || ""}</figcaption>
       </figure>`;
     }
+    const CAST_LINES = {
+      ava: "I’ll keep my seed off chat. Address only on the roster.",
+      ben: "I trade a lot. Still need the network right before every click.",
+      cara: "I’m not on your team. My balance can still be demo evidence.",
+      team: "We mint under the lid, freeze when needed, paste the real address.",
+      ra: "Cold question: what can you vouch, and with which explorer link?",
+    };
     function castLine(ids) {
       if (!ids || !ids.length) return "";
       const people = ids.map((id) => CAST.find((c) => c.id === id)).filter(Boolean);
       return `<div class="comic">${people.map((p) => `
         <div class="comic-line">
           ${avatar(p.id)}
-          <div class="bubble"><div class="who">${p.name} · ${p.role}</div>On stage for this scene.</div>
+          <div class="bubble"><div class="who">${p.name} · ${p.role}</div>${CAST_LINES[p.id] || "On stage for this scene."}</div>
         </div>`).join("")}</div>`;
     }
     function storyChip() {
-      return `<div class="story-chip">Story · Dryer-slot credits (SLOT) on one dorm floor — shape only, not your ticker</div>`;
+      return `<div class="story-chip">Story · Dryer-slot credits (SLOT) on one dorm floor (shape only, not your ticker)</div>`;
     }
     function nextCard(level) {
-      return `<div class="next-card"><strong>After this level · open on Canvas</strong>${level.next}</div>`;
+      const link = level.colab
+        ? `<p style="margin:0.45rem 0 0"><a href="${level.colab}" target="_blank" rel="noopener">Open matching Colab</a> (File → Save a copy in Drive)</p>`
+        : "";
+      return `<div class="next-card"><strong>After this level · open on Canvas</strong>${level.next}${link}</div>`;
+    }
+    function showWelcome() {
+      if (state.welcomed) return;
+      const host = document.getElementById("welcomeHost");
+      if (!host) return;
+      host.innerHTML = `<div class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+        <div class="welcome-card">
+          <div class="kicker">How to play</div>
+          <h2 id="welcomeTitle">Flight sim before Remix</h2>
+          <ol>
+            <li>Clear levels in order. Each one lights a passport row.</li>
+            <li>Quiz levels: pick the best answer. Wrong answers unlock retry.</li>
+            <li>Operate levels: cause the alarms, fit the lid, move the bowl.</li>
+            <li>Keys: <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> choose · <span class="kbd">Enter</span> continue</li>
+          </ol>
+          <p class="lede" style="margin-bottom:0.85rem">Testnet story only. No seeds. No mainnet. This does not replace Colab or Remix.</p>
+          <button class="primary" type="button" id="welcomeGo">Start Level 1</button>
+        </div>
+      </div>`;
+      host.querySelector("#welcomeGo").addEventListener("click", () => {
+        state.welcomed = true;
+        saveState();
+        host.innerHTML = "";
+        openLevel(0);
+      });
     }
     function raTip(text) {
       return `<div class="ra-tip" role="note">
@@ -626,12 +784,12 @@
       </div>`;
     }
     const RA_TIPS = {
-      home: "Sticky notes disappear. We need a <em>shared machine</em>: gift credits, a lid, a freeze switch — then prove it on Sepolia.",
-      keys: "Address is the <em>locker number</em>. Seed is the <em>house key</em>. If it’s on screen, chat, or PDF — you’ve already lost.",
+      home: "Sticky notes disappear. We need a <em>shared machine</em>: gift credits, a lid, a freeze switch. Then prove it on Sepolia.",
+      keys: "Address is the <em>locker number</em>. Seed is the <em>house key</em>. If it’s on screen, chat, or PDF, you’ve already lost.",
       network: "Look at the <em>top</em> of MetaMask before every click. Wrong country on the envelope wastes stamps and can earn a zero.",
-      alarms: "Don’t just read the alarms — <em>cause</em> them. Same three fails you’ll trigger in Colab S5.",
+      alarms: "Don’t just read the alarms. <em>Cause</em> them. Same three fails you’ll trigger in Colab S5.",
       capmath: "Say your numbers out loud: airdrop × N + pool + treasury ≤ cap. Remix <em>Premint</em> is that lid.",
-      live: "Injected Provider + Sepolia. A failed pop-up is not shame — write the story. Invented 0x is a zero.",
+      live: "Injected Provider + Sepolia. A failed pop-up is not shame. Write the story. Invented 0x is a zero.",
       bowl: "One classroom buy can move a thin bowl a lot. That is <em>mechanism proof</em>, not a listing pitch.",
       boss: "Dec 14: vouch an address, a stranger holder, a quote, a kill number. Slogans don’t clear cold questions.",
     };
@@ -655,7 +813,7 @@
         <ul class="pass-list">${items}</ul>
         <figure class="teach-photo" style="margin-top:0.85rem">
           <img src="${ASSET}fig-scrip-jobs.jpg" alt="Course figure: jobs of the coin" />
-          <figcaption>Keep the business job in view — not “we want a blockchain.”</figcaption>
+          <figcaption>Keep the business job in view, not “we want a blockchain.”</figcaption>
         </figure>
       `;
     }
@@ -666,7 +824,7 @@
       const wrap = el(`<div>
         ${storyChip()}
         <div class="kicker">Play → operate → passport</div>
-        <h1>Help the floor fix dryer chaos — with house rules you can vouch</h1>
+        <h1>Help the floor fix dryer chaos with house rules you can vouch</h1>
         <figure class="teach-photo">
           <img class="hero-svg" src="${ASSET}dryer-room.png" alt="Laundry room with open, running, and broken dryers priced in SLOT" />
           <figcaption>Open · running · broken (pause / refund). One SLOT = one dryer slot. Sticky notes on the left are the old failed system.</figcaption>
@@ -676,7 +834,7 @@
           <div class="comic">
             <div class="comic-line">
               ${avatar("ra", "lg")}
-              <div class="bubble"><div class="who">RA</div>“Sticky-note bookings keep disappearing. We need shared credits, a lid, and a freeze switch — not another group-chat rumor.”</div>
+              <div class="bubble"><div class="who">RA</div>“Sticky-note bookings keep disappearing. We need shared credits, a lid, and a freeze switch, not another group-chat rumor.”</div>
             </div>
             <div class="comic-line">
               ${avatar("team", "lg")}
@@ -689,7 +847,7 @@
           </div>
           <figure class="teach-photo" style="margin:0">
             <img src="${ASSET}fig-get-coins.jpg" alt="How coins get into wallets" style="max-height:100%; height:100%" />
-            <figcaption>Course photo: gifts, sales, and wages are different objects — this campaign starts with a gift airdrop.</figcaption>
+            <figcaption>Course photo: gifts, sales, and wages are different objects. This campaign starts with a gift airdrop.</figcaption>
           </figure>
         </div>
         ${explainBlock(
@@ -697,26 +855,44 @@
           "Same arc as the course: keys → posted rules → cap math → live registry → bowl → Final Project.",
           "This is not a trading game. Win = explain evidence, not “token go up.”"
         )}
+        <p class="map-cta" id="mapCta">Your next move is highlighted below.</p>
         <div class="map" id="map"></div>
         <div class="actions">
+          <button class="primary" type="button" id="continueCampaign">Continue campaign</button>
           <button class="ghost" type="button" id="resetBtn">Reset progress</button>
           <a class="ghost" href="cast-sheet.html" style="display:inline-flex;align-items:center;text-decoration:none">Printable cast sheet</a>
         </div>
       </div>`);
       stage.appendChild(wrap);
       const map = wrap.querySelector("#map");
+      let nextPlay = 0;
       LEVELS.forEach((level, i) => {
         const done = !!state.cleared[level.id];
         const locked = !isUnlocked(i);
-        const btn = el(`<button class="level-btn ${done ? "done" : ""}" type="button" ${locked ? "disabled" : ""}>
+        if (!locked && !done) nextPlay = i;
+        else if (!locked && done) nextPlay = Math.min(i + 1, LEVELS.length - 1);
+        const btn = el(`<button class="level-btn ${done ? "done" : ""}" type="button" ${locked ? "disabled" : ""} data-level="${i}">
           <div class="badge">${i + 1}</div>
-          <img class="thumb" src="${ASSET}${level.thumb}" alt="" />
+          <img class="thumb" src="${ASSET}${level.thumb}" alt="${level.title}" />
           <div><div><strong>${level.title}</strong></div><div class="meta">${level.meta}</div></div>
           <div class="status">${locked ? "Locked" : done ? "Cleared" : "Play"}</div>
         </button>`);
         if (!locked) btn.addEventListener("click", () => openLevel(i));
         map.appendChild(btn);
       });
+      if (LEVELS.every((l) => state.cleared[l.id])) nextPlay = 0;
+      else {
+        nextPlay = LEVELS.findIndex((l, i) => isUnlocked(i) && !state.cleared[l.id]);
+        if (nextPlay < 0) nextPlay = 0;
+      }
+      const nextBtn = map.querySelector(`[data-level="${nextPlay}"]`);
+      if (nextBtn && !nextBtn.disabled) nextBtn.style.outline = "2px solid var(--accent)";
+      const allDone = LEVELS.every((l) => state.cleared[l.id]);
+      wrap.querySelector("#mapCta").textContent = allDone
+        ? "Campaign cleared. Replay any level, or jump to Colab on Canvas."
+        : `Next up: Level ${nextPlay + 1} · ${LEVELS[nextPlay].title}`;
+      wrap.querySelector("#continueCampaign").textContent = allDone ? "Replay Level 1" : `Continue · Level ${nextPlay + 1}`;
+      wrap.querySelector("#continueCampaign").addEventListener("click", () => openLevel(nextPlay));
       wrap.querySelector("#resetBtn").addEventListener("click", () => {
         if (confirm("Reset XP, passport, and cleared levels?")) {
           state = defaultState();
@@ -724,7 +900,9 @@
           renderHome();
         }
       });
+      wireTeachToggle(wrap);
       saveState();
+      showWelcome();
     }
 
     function openLevel(index) {
@@ -756,7 +934,8 @@
         stage.appendChild(el(`<div>
           ${storyChip()}
           <div class="kicker">Campaign cleared</div>
-          <h1>Registry-ready · passport lit</h1>
+          <div class="burst">Passport lit</div>
+          <h1>Registry-ready</h1>
           <div class="comic" style="margin:1rem 0">
             <div class="comic-line">${avatar("ra", "lg")}<div class="bubble"><div class="who">RA</div>“Now do it on Sepolia for real. Same words. Real explorer links.”</div></div>
             <div class="comic-line">${avatar("team", "lg")}<div class="bubble"><div class="who">Team</div>“XP ${state.xp}. Next stop: Canvas Colab → Deploy → Evidence Passport.”</div></div>
@@ -767,14 +946,16 @@
         stage.querySelector("#homeBtn").addEventListener("click", renderHome);
         return;
       }
-      stage.appendChild(el(`<div>
+      stage.appendChild(el(`<div class="celebrate">
         <div class="kicker">Level cleared</div>
+        <div class="burst">${first ? "Nice work" : "Cleared again"}</div>
         <h1>${level.title}</h1>
-        <p class="lede">${first ? `+${level.xp} XP.` : "Already cleared."} Passport updated.</p>
+        <div class="xp-pop">${first ? `+${level.xp} XP · passport lit` : "Already on your passport"}</div>
+        <p class="lede" style="margin:0.85rem auto 0;max-width:36rem">Same words you’ll say on Dec 14. Keep going while it’s fresh.</p>
         ${nextCard(level)}
-        <div class="actions">
+        <div class="actions" style="justify-content:center">
           <button class="ghost" type="button" id="mapBtn">Campaign map</button>
-          ${next ? `<button class="primary" type="button" id="nextLevel">Play next</button>` : ""}
+          ${next ? `<button class="primary" type="button" id="nextLevel">Play next · ${next.title}</button>` : ""}
         </div>
       </div>`));
       stage.querySelector("#mapBtn").addEventListener("click", renderHome);
@@ -793,7 +974,7 @@
       stage.innerHTML = "";
       const root = el(`<div>
         ${storyChip()}
-        <div class="kicker">${level.meta}</div>
+        <div class="kicker">${level.meta} · scene ${stepIndex + 1}/${level.steps.length}</div>
         <h2>${step.title}</h2>
         <div class="progress">${dots}</div>
         ${wordsRow(level.words)}
@@ -801,23 +982,29 @@
         <p class="scene">${step.scene}</p>
         ${castLine(step.cast)}
         ${photoBlock(step.photo, step.photoCap)}
-        ${explainBlock(step.easy, step.why, step.mix)}
+        <p class="hint-row">Choose the best move. Wrong answers unlock retry. Keys <span class="kbd">1</span> / <span class="kbd">2</span> / <span class="kbd">3</span>.</p>
         <div class="choices" id="choices"></div>
-        <div class="feedback" id="feedback"></div>
-        <div class="actions">
+        <div class="feedback" id="feedback" role="status"></div>
+        ${explainBlock(step.easy, step.why, step.mix, false)}
+        <div class="actions sticky-actions">
           <button class="ghost" type="button" id="backMap">Map</button>
           <button class="primary" type="button" id="nextBtn" disabled>Continue</button>
         </div>
       </div>`);
       stage.appendChild(root);
+      wireTeachToggle(root);
       wireChoices(root, step, () => {
+        if (root._cleanupKeys) root._cleanupKeys();
         if (stepIndex + 1 < level.steps.length) {
           state.step[level.id] = stepIndex + 1;
           saveState();
           renderQuiz(index);
         } else clearLevel(index);
       });
-      root.querySelector("#backMap").addEventListener("click", renderHome);
+      root.querySelector("#backMap").addEventListener("click", () => {
+        if (root._cleanupKeys) root._cleanupKeys();
+        renderHome();
+      });
     }
 
     function wireChoices(root, step, onContinue) {
@@ -825,31 +1012,53 @@
       const feedback = root.querySelector("#feedback");
       const nextBtn = root.querySelector("#nextBtn");
       let answered = false;
-      step.choices.forEach((c) => {
-        const b = el(`<button class="choice" type="button">${c.text}</button>`);
-        b.addEventListener("click", () => {
-          if (answered) return;
-          answered = true;
-          [...choices.children].forEach((n) => (n.disabled = true));
-          if (c.correct) {
-            b.classList.add("correct");
-            feedback.className = "feedback show ok";
-            feedback.textContent = c.correct;
-            nextBtn.disabled = false;
-          } else {
-            b.classList.add("wrong");
-            feedback.className = "feedback show bad";
-            feedback.textContent = c.wrong + " Try another.";
-            setTimeout(() => {
-              answered = false;
-              [...choices.children].forEach((n) => { n.disabled = false; n.classList.remove("wrong"); });
-              feedback.className = "feedback";
-            }, 1200);
-          }
-        });
+      const ordered = shuffle(step.choices);
+      ordered.forEach((c, i) => {
+        const b = el(`<button class="choice" type="button" data-idx="${i}"><span class="keyhint">${i + 1}</span>${c.text}</button>`);
+        b.addEventListener("click", () => pick(c, b));
         choices.appendChild(b);
       });
-      nextBtn.addEventListener("click", onContinue);
+      function pick(c, b) {
+        if (answered) return;
+        answered = true;
+        [...choices.children].forEach((n) => (n.disabled = true));
+        if (c.correct) {
+          b.classList.add("correct");
+          feedback.className = "feedback show ok";
+          feedback.setAttribute("aria-live", "polite");
+          feedback.textContent = c.correct;
+          nextBtn.disabled = false;
+          nextBtn.focus();
+        } else {
+          b.classList.add("wrong");
+          feedback.className = "feedback show bad";
+          feedback.setAttribute("aria-live", "polite");
+          feedback.textContent = c.wrong + " Try another.";
+          setTimeout(() => {
+            answered = false;
+            [...choices.children].forEach((n) => { n.disabled = false; n.classList.remove("wrong"); });
+            feedback.className = "feedback";
+          }, 1100);
+        }
+      }
+      function onKey(e) {
+        if (e.key === "Enter" && !nextBtn.disabled) {
+          e.preventDefault();
+          onContinue();
+          return;
+        }
+        const n = Number(e.key);
+        if (n >= 1 && n <= ordered.length && !answered) {
+          const btn = choices.querySelector(`[data-idx="${n - 1}"]`);
+          if (btn) btn.click();
+        }
+      }
+      document.addEventListener("keydown", onKey);
+      root._cleanupKeys = () => document.removeEventListener("keydown", onKey);
+      nextBtn.addEventListener("click", () => {
+        if (root._cleanupKeys) root._cleanupKeys();
+        onContinue();
+      });
     }
 
     function makeCoin() {
@@ -892,14 +1101,15 @@
         <h2>Operate the vending machine</h2>
         ${wordsRow(level.words)}
         ${raTip(RA_TIPS.alarms)}
-        <p class="scene">Ava and Ben already have 200 SLOT each (gift). Cause each alarm on purpose — same as S5 YOUR TURN.</p>
+        <p class="scene">Ava and Ben already have 200 SLOT each (gift). Cause each alarm on purpose, same as S5 YOUR TURN.</p>
         ${photoBlock(level.photo, level.photoCap)}
         ${explainBlock(level.easy, level.why, level.mix)}
         <ul class="quest" id="quests">
-          <li data-q="cap"><strong>1.</strong> Cap alarm — mint way over the lid</li>
-          <li data-q="nonMinter"><strong>2.</strong> Banker alarm — Ava tries to mint</li>
-          <li data-q="pause"><strong>3.</strong> Freeze alarm — pause, then transfer</li>
+          <li data-q="cap"><strong>1.</strong> Cap alarm: mint way over the lid</li>
+          <li data-q="nonMinter"><strong>2.</strong> Banker alarm: Ava tries to mint</li>
+          <li data-q="pause"><strong>3.</strong> Freeze alarm: pause, then transfer</li>
         </ul>
+        <p class="hint-row">Alarms done: <span class="quest-count" id="questCount">0 / 3</span>. Tip: Pause ON before the frozen transfer.</p>
         <div class="machine">
           <div class="machine-grid">
             <div>
@@ -924,13 +1134,14 @@
             </div>
           </div>
         </div>
-        <div class="actions">
+        <div class="actions sticky-actions">
           <button class="ghost" type="button" id="backMap">Map</button>
           <button class="primary" type="button" id="nextBtn" disabled>Clear level</button>
         </div>
         ${nextCard(level)}
       </div>`);
       stage.appendChild(root);
+      wireTeachToggle(root);
       const mailboxes = root.querySelector("#mailboxes");
       const log = root.querySelector("#log");
       const nextBtn = root.querySelector("#nextBtn");
@@ -944,6 +1155,9 @@
         ["cap", "nonMinter", "pause"].forEach((q) => {
           if (state.machineDone[q]) root.querySelector(`[data-q="${q}"]`).classList.add("done");
         });
+        const doneN = ["cap", "nonMinter", "pause"].filter((q) => state.machineDone[q]).length;
+        const qc = root.querySelector("#questCount");
+        if (qc) qc.textContent = `${doneN} / 3`;
         nextBtn.disabled = !(state.machineDone.cap && state.machineDone.nonMinter && state.machineDone.pause);
       }
       function run(fn, mark) {
@@ -966,7 +1180,14 @@
           if (act === "cap") run(() => coin.mint("team", "Ava", 1000000), "cap");
           if (act === "avaMint") run(() => coin.mint("Ava", "Ava", 1), "nonMinter");
           if (act === "pauseOn") run(() => coin.pause("team", true));
-          if (act === "xferFrozen") run(() => coin.transfer("Ben", "Cara", 1), "pause");
+          if (act === "xferFrozen") {
+            if (!coin.paused) {
+              log.className = "log alarm";
+              log.textContent = "Pause is still OFF. Hit Pause ON first, then try Ben → Cara.";
+              return;
+            }
+            run(() => coin.transfer("Ben", "Cara", 1), "pause");
+          }
           if (act === "pauseOff") run(() => coin.pause("team", false));
         });
       });
@@ -978,7 +1199,7 @@
     function renderSliders(index) {
       const level = LEVELS[index];
       const stage = document.getElementById("stage");
-      const vals = { n: 4, airdrop: 200, pool: 2000, treasury: 2000, cap: 10000 };
+      const vals = { n: 30, airdrop: 250, pool: 3000, treasury: 2500, cap: 10000 };  // starts OVER lid on purpose
       stage.innerHTML = "";
       const root = el(`<div>
         ${storyChip()}
@@ -989,15 +1210,17 @@
         <p class="scene">RA wants every roommate to get the same gift. Team must prove the plan fits before Remix Premint.</p>
         ${photoBlock(level.photo, level.photoCap)}
         ${explainBlock(level.easy, level.why, level.mix)}
+        <p class="hint-row">Drag until planned ≤ cap. Clear stays locked while you are over the lid.</p>
         <div class="sliders" id="sliders"></div>
         <div class="math-readout" id="readout"></div>
-        <div class="actions">
+        <div class="actions sticky-actions">
           <button class="ghost" type="button" id="backMap">Map</button>
           <button class="primary" type="button" id="nextBtn" disabled>Clear level (must fit)</button>
         </div>
         ${nextCard(level)}
       </div>`);
       stage.appendChild(root);
+      wireTeachToggle(root);
       const sliders = root.querySelector("#sliders");
       const readout = root.querySelector("#readout");
       const nextBtn = root.querySelector("#nextBtn");
@@ -1022,7 +1245,7 @@
         readout.innerHTML = `<strong>planned</strong> = ${vals.airdrop} × ${vals.n} + ${vals.pool} + ${vals.treasury}
           = <strong>${planned.toLocaleString()}</strong><br/>
           <strong>cap</strong> = ${vals.cap.toLocaleString()} ·
-          ${fits ? "FITS — say these numbers out loud before Deploy." : "OVER LID — cut airdrop or pool. Do not secretly raise the lid."}`;
+          ${fits ? "FITS. Say these numbers out loud before Deploy." : "OVER LID. Cut airdrop or pool. Do not secretly raise the lid."}`;
         nextBtn.disabled = !fits;
       }
       sliders.querySelectorAll("input").forEach((input) => {
@@ -1044,7 +1267,7 @@
         <h2>Thin lemonade bowl</h2>
         ${wordsRow(level.words)}
         ${raTip(RA_TIPS.bowl)}
-        <p class="scene">Ben buys 100 SLOT from the class bowl. Cara watches the spot jump — classroom depth, not a housing valuation.</p>
+        <p class="scene">Ben buys 100 SLOT from the class bowl. Cara watches the spot jump. Classroom depth, not a housing valuation.</p>
         ${photoBlock(level.photo, level.photoCap)}
         ${explainBlock(level.easy, level.why, level.mix)}
         <div class="machine">
@@ -1054,7 +1277,7 @@
           <div class="mailboxes">
             <div><span>SLOT in bowl</span><strong id="spinAmt">${spin}</strong></div>
             <div><span>CLASSUSD in bowl</span><strong id="usdAmt">${usd}</strong></div>
-            <div><span>Spot (CLASSUSD / SLOT)</span><strong id="spot">—</strong></div>
+            <div><span>Spot (CLASSUSD / SLOT)</span><strong id="spot">. </strong></div>
           </div>
           <div class="bowl-viz"><div class="spin" id="spinBar"></div><div class="usd" id="usdBar"></div></div>
           <div class="tool-row">
@@ -1063,13 +1286,14 @@
           </div>
           <div class="log" id="log">Spot starts near 0.50. One classroom trade moves it.</div>
         </div>
-        <div class="actions">
+        <div class="actions sticky-actions">
           <button class="ghost" type="button" id="backMap">Map</button>
-          <button class="primary" type="button" id="nextBtn" disabled>I saw the quote move — clear</button>
+          <button class="primary" type="button" id="nextBtn" disabled>I saw the quote move. Clear</button>
         </div>
         ${nextCard(level)}
       </div>`);
       stage.appendChild(root);
+      wireTeachToggle(root);
       const nextBtn = root.querySelector("#nextBtn");
       function paint(msg) {
         const spot = usd / spin;
@@ -1088,7 +1312,8 @@
         const newSpin = spin - buy; const newUsd = k / newSpin;
         const spent = newUsd - usd; const oldSpot = usd / spin;
         spin = newSpin; usd = newUsd; moved = true;
-        paint(`Ben spent ~${spent.toFixed(2)} CLASSUSD. Spot ${oldSpot.toFixed(4)} → ${(usd / spin).toFixed(4)}. Thin book moves fast.`);
+        const pct = ((usd / spin) / oldSpot - 1) * 100;
+        paint(`Ben spent ~${spent.toFixed(2)} CLASSUSD. Spot ${oldSpot.toFixed(4)} → ${(usd / spin).toFixed(4)} (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%). Thin book moves fast.`);
       });
       root.querySelector("#resetBowl").addEventListener("click", () => {
         spin = 2000; usd = 1000; moved = false; paint("Bowl reset.");
@@ -1116,17 +1341,18 @@
           <div class="comic-line">${avatar("ra")}<div class="bubble"><div class="who">RA (cold question)</div>“Point to the stranger holder. How do we know they are not on your team?”</div></div>
         </div>
         <div class="saybox">
-          <label for="say"><strong>Your sentence</strong> — use evidence words</label>
-          <textarea id="say" placeholder="e.g. We vouch our Sepolia registry address, Cara holding a gift balance, the bowl quote, and one kill number — not a slogan deck.">${state.say || ""}</textarea>
+          <label for="say"><strong>Your sentence</strong> (use evidence words)</label>
+          <textarea id="say" placeholder="e.g. We vouch our Sepolia registry address, Cara holding a gift balance, the bowl quote, and one kill number, not a slogan deck.">${state.say || ""}</textarea>
         </div>
         <div class="feedback" id="feedback"></div>
-        <div class="actions">
+        <div class="actions sticky-actions">
           <button class="ghost" type="button" id="backMap">Map</button>
           <button class="primary" type="button" id="nextBtn">Save + clear level</button>
         </div>
         ${nextCard(level)}
       </div>`);
       stage.appendChild(root);
+      wireTeachToggle(root);
       const feedback = root.querySelector("#feedback");
       root.querySelector("#backMap").addEventListener("click", renderHome);
       root.querySelector("#nextBtn").addEventListener("click", () => {
