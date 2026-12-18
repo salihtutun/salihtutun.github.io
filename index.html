@@ -74,6 +74,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ==========================================================================
        HEADER & NAVIGATION BAR
@@ -83,13 +84,12 @@
       <div class="scroll-progress" id="scroll-progress"></div>
     </div>
     <div class="container nav-container">
-      <a href="#hero" class="logo">SALIH TUTUN, PhD</a>
-      
-      <nav class="nav-menu" id="nav-menu">
+      <a href="#hero" class="logo">Salih Tutun, PhD</a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
         <a href="#about" class="nav-link">About</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#education" class="nav-link">Education</a>
-        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#projects" class="nav-link">Research</a>
+        <a href="#publications" class="nav-link">Publications</a>
         <div class="nav-item">
           <a href="courses/" class="nav-link">Courses</a>
           <div class="nav-sub">
@@ -97,23 +97,31 @@
             <a href="acct5105/">ACCT 5105</a>
           </div>
         </div>
-        <a href="#nepar-sim" class="nav-link">NEPAR Simulator</a>
-        <a href="#publications" class="nav-link">Publications</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#nepar-sim" class="nav-link">NEPAR</a>
+        <a href="#contact" class="nav-link nav-link-cta">Contact</a>
       </nav>
-      
+
       <div class="nav-actions">
-        <!-- Mobile Menu Toggle Button -->
-        <button class="menu-toggle-btn" id="menu-toggle" aria-label="Toggle navigation menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
+        <button
+          class="menu-toggle-btn"
+          id="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+        >
+          <svg class="icon-menu" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg class="icon-close" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" hidden>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- ==========================================================================
          HERO SECTION — brand-first: name, role, one line, audience CTAs, photo
          ========================================================================== -->
@@ -203,46 +211,27 @@
           </p>
         </div>
         
-        <div class="about-stats-grid">
-          <div class="about-stat-card">
-            <div class="about-stat-icon" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-              </svg>
-            </div>
-            <div class="about-stat-number">Students</div>
-            <div class="about-stat-label">Agentic AI, deep learning, Python &amp; analytics at Olin</div>
-          </div>
-          
-          <div class="about-stat-card">
-            <div class="about-stat-icon" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-              </svg>
-            </div>
-            <div class="about-stat-number">Research</div>
-            <div class="about-stat-label">NEPAR, MDScan, emergency &amp; mental-health XAI</div>
-          </div>
-
-          <div class="about-stat-card">
-            <div class="about-stat-icon" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-              </svg>
-            </div>
-            <div class="about-stat-number">Industry</div>
-            <div class="about-stat-label">Cobsmind / KAEN and applied AI partnerships</div>
-          </div>
-
-          <div class="about-stat-card">
-            <div class="about-stat-icon" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-              </svg>
-            </div>
-            <div class="about-stat-number">Honors</div>
-            <div class="about-stat-label">4× Reid · Olin Research · IISE Gold · INFORMS</div>
-          </div>
+        <div class="about-paths" aria-label="Quick paths">
+          <a class="about-path" href="courses/">
+            <span class="about-path-kicker">Students</span>
+            <span class="about-path-title">Courses &amp; labs</span>
+            <span class="about-path-desc">Agentic AI, deep learning, Python &amp; analytics at Olin</span>
+          </a>
+          <a class="about-path" href="#projects">
+            <span class="about-path-kicker">Researchers</span>
+            <span class="about-path-title">Platforms &amp; papers</span>
+            <span class="about-path-desc">NEPAR, MDScan, emergency &amp; mental-health XAI</span>
+          </a>
+          <a class="about-path" href="#contact">
+            <span class="about-path-kicker">Companies</span>
+            <span class="about-path-title">Collaborate</span>
+            <span class="about-path-desc">Cobsmind / KAEN and applied AI partnerships</span>
+          </a>
+          <a class="about-path" href="#publications">
+            <span class="about-path-kicker">Honors</span>
+            <span class="about-path-title">Selected recognition</span>
+            <span class="about-path-desc">4× Reid · Olin Research · IISE Gold · INFORMS</span>
+          </a>
         </div>
       </div>
       
@@ -770,41 +759,30 @@
         <p class="contact-desc">Reach out for research collaborations, student questions, industry partnerships, or speaking engagements.</p>
         
         <div class="contact-email-box">
-          <span class="contact-email">salihtutun@wustl.edu</span>
-          <button class="btn-copy" onclick="copyEmail()">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-            </svg>
-            Copy
+          <a class="contact-email" href="mailto:salihtutun@wustl.edu">salihtutun@wustl.edu</a>
+          <button class="btn-copy" type="button" onclick="copyEmail()" aria-label="Copy email address">
+            Copy email
           </button>
         </div>
-        
-        <div class="social-links">
-          <a href="https://github.com/salihtutun" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Follow on GitHub" title="Follow on GitHub">
-            GH
-          </a>
-          <!-- Scholar Link -->
-          <a href="https://scholar.google.com/citations?user=cSKOvI4AAAAJ" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Google Scholar Profile">
-            🎓
-          </a>
-          <!-- ORCID Link -->
-          <a href="https://orcid.org/0000-0002-6902-6014" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="ORCID Profile">
-            🆔
-          </a>
-          <!-- LinkedIn Link -->
-          <a href="https://www.linkedin.com/in/drsalihtutun" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Profile">
-            in
-          </a>
+
+        <div class="social-links" aria-label="Profiles">
+          <a href="https://scholar.google.com/citations?user=cSKOvI4AAAAJ" target="_blank" rel="noopener noreferrer" class="social-chip">Google Scholar</a>
+          <a href="https://orcid.org/0000-0002-6902-6014" target="_blank" rel="noopener noreferrer" class="social-chip">ORCID</a>
+          <a href="https://www.linkedin.com/in/drsalihtutun" target="_blank" rel="noopener noreferrer" class="social-chip">LinkedIn</a>
+          <a href="https://github.com/salihtutun" target="_blank" rel="noopener noreferrer" class="social-chip">GitHub</a>
+          <a href="https://olin.washu.edu/faculty/salih-tutun" target="_blank" rel="noopener noreferrer" class="social-chip">Olin profile</a>
         </div>
-        <p style="margin-top: 1.25rem;">
-          <a href="https://github.com/salihtutun" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Follow @salihtutun on GitHub</a>
-        </p>
-        <p style="margin-top: 0.75rem; font-size: 0.9rem; opacity: 0.85;">
-          Course labs, NEPAR research code, and open teaching materials — star repos or follow for updates.
+        <p class="contact-note">
+          Course labs, NEPAR research code, and open teaching materials are on
+          <a href="https://github.com/salihtutun" target="_blank" rel="noopener noreferrer">GitHub</a>.
         </p>
       </div>
     </section>
   </main>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" hidden>
+    ↑
+  </button>
 
   <!-- ==========================================================================
        FOOTER

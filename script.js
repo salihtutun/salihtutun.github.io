@@ -4,6 +4,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initMobileMenu();
+  initBackToTop();
   initScrollReveal();
   initHeroCanvas();
   initNEPARSimulator();
@@ -29,23 +30,52 @@ function initMobileMenu() {
   const menuToggle = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('nav-menu');
   const navLinks = document.querySelectorAll('.nav-link');
-  
-  menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
+  const iconMenu = menuToggle?.querySelector('.icon-menu');
+  const iconClose = menuToggle?.querySelector('.icon-close');
+
+  if (!menuToggle || !navMenu) return;
+
+  const setMenuOpen = (open) => {
+    navMenu.classList.toggle('active', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (iconMenu) iconMenu.hidden = open;
+    if (iconClose) iconClose.hidden = !open;
+  };
+
+  menuToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenuOpen(!navMenu.classList.contains('active'));
   });
-  
-  // Close menu when a link is clicked
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('active');
-    });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
   });
-  
-  // Close menu when clicking outside
+
   document.addEventListener('click', (e) => {
     if (!menuToggle.contains(e.target) && !navMenu.contains(e.target)) {
-      navMenu.classList.remove('active');
+      setMenuOpen(false);
     }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenuOpen(false);
+  });
+}
+
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+
+  const sync = () => {
+    btn.hidden = window.scrollY < 480;
+  };
+
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
 
@@ -591,21 +621,15 @@ function initNEPARSimulator() {
    ========================================================================== */
 window.copyEmail = function() {
   const emailText = 'salihtutun@wustl.edu';
+  const copyBtn = document.querySelector('.btn-copy');
   navigator.clipboard.writeText(emailText).then(() => {
-    const copyBtn = document.querySelector('.btn-copy');
-    const originalText = copyBtn.innerHTML;
-    
-    copyBtn.innerHTML = `
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-      </svg>
-      Copied!
-    `;
-    
+    if (!copyBtn) return;
+    const originalText = copyBtn.textContent;
+    copyBtn.textContent = 'Copied!';
     setTimeout(() => {
-      copyBtn.innerHTML = originalText;
+      copyBtn.textContent = originalText || 'Copy email';
     }, 2000);
-  }).catch(err => {
+  }).catch((err) => {
     console.error('Failed to copy text: ', err);
   });
 }
