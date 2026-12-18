@@ -3,19 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- SEO Meta Tags -->
-  <title>Salih Tutun, PhD | Faculty & AI Researcher</title>
-  <meta name="description" content="Official website of Dr. Salih Tutun, Faculty in Data Analytics at Olin Business School, Washington University in St. Louis. Developer of the NEPAR framework and clinical explainable AI.">
-  <meta name="keywords" content="Salih Tutun, WashU, Olin Business School, NEPAR, Networked Pattern Recognition, Explainable AI, Psycho-social Risk, Machine Learning, Mental Health AI">
-  <meta name="author" content="Dr. Salih Tutun">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Salih Tutun, PhD | Faculty & AI Researcher">
-  <meta property="og:description" content="Discover research in Networked Pattern Recognition (NEPAR), clinical explainable AI, and human behavior analysis.">
-  
-  <!-- Stylesheets -->
+
+  <title>Salih Tutun, PhD | Senior Lecturer in Data Analytics, WashU Olin</title>
+  <meta name="description" content="Salih Tutun, PhD — Senior Lecturer in Data Analytics at Olin Business School, Washington University in St. Louis. Explainable AI, NEPAR, mental health screening, and human-centered AI systems.">
+  <meta name="keywords" content="Salih Tutun, WashU, Olin Business School, Senior Lecturer, NEPAR, Explainable AI, Agentic AI, Mental Health AI, Cobsmind">
+  <meta name="author" content="Salih Tutun, PhD">
+  <link rel="canonical" href="https://salihtutun.github.io/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://salihtutun.github.io/">
+  <meta property="og:title" content="Salih Tutun, PhD | Senior Lecturer in Data Analytics, WashU Olin">
+  <meta property="og:description" content="Explainable and human-centered AI for behavior, health, and business — research, teaching, and platforms from WashU Olin.">
+  <meta property="og:image" content="https://salihtutun.github.io/profile.png">
+  <meta property="og:image:alt" content="Portrait of Salih Tutun, PhD">
+  <meta property="og:site_name" content="Salih Tutun, PhD">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Salih Tutun, PhD | Senior Lecturer in Data Analytics, WashU Olin">
+  <meta name="twitter:description" content="Explainable and human-centered AI for behavior, health, and business — WashU Olin.">
+  <meta name="twitter:image" content="https://salihtutun.github.io/profile.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Salih Tutun",
+    "honorificSuffix": "PhD",
+    "url": "https://salihtutun.github.io/",
+    "image": "https://salihtutun.github.io/profile.png",
+    "jobTitle": "Senior Lecturer in Data Analytics",
+    "email": "salihtutun@wustl.edu",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Olin Business School, Washington University in St. Louis",
+      "url": "https://olin.washu.edu/"
+    },
+    "affiliation": [
+      {
+        "@type": "Organization",
+        "name": "Washington University in St. Louis",
+        "url": "https://wustl.edu/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Cobsmind AI / dnb analytics",
+        "url": "https://cobsmind.com/en/"
+      }
+    ],
+    "sameAs": [
+      "https://olin.washu.edu/faculty/salih-tutun",
+      "https://scholar.google.com/citations?user=cSKOvI4AAAAJ",
+      "https://orcid.org/0000-0002-6902-6014",
+      "https://www.linkedin.com/in/drsalihtutun",
+      "https://github.com/salihtutun",
+      "https://cobsmind.com/en/",
+      "https://publichealth.wustl.edu/people/salih-tutun/"
+    ],
+    "knowsAbout": [
+      "Explainable AI",
+      "Deep learning",
+      "Reinforcement learning",
+      "Networked Pattern Recognition",
+      "Agentic AI",
+      "Mental health screening",
+      "Data analytics"
+    ]
+  }
+  </script>
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -60,121 +115,133 @@
 
   <main>
     <!-- ==========================================================================
-         HERO SECTION
+         HERO SECTION — brand-first: name, role, one line, audience CTAs, photo
          ========================================================================== -->
     <section class="hero" id="hero">
-      <canvas id="hero-canvas"></canvas>
-      <div class="hero-gradient-orb orb-1"></div>
-      <div class="hero-gradient-orb orb-2"></div>
-      
-      <div class="container hero-container">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-            </svg>
-            Machine Learning & Network Science
-          </div>
-          <h1 class="hero-title">Understanding Human Behavior Through <span>Explainable AI</span></h1>
-          <p class="hero-subtitle">
-            I am a faculty member and researcher in Data Analytics at Olin Business School, Washington University in St. Louis (WashU) and Co-Founder of dnb analytics. Recipient of the 2024 Olin Research Award and a 4-time Reid Teaching Award winner, my work designs bridging models between human psychology, medical operations, and complex network analytics.
-          </p>
-          <div class="hero-buttons">
-            <a href="#nepar-sim" class="btn btn-primary">
-              Run NEPAR Simulator
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </a>
-            <a href="#publications" class="btn btn-secondary">Selected Publications</a>
-            <a href="https://github.com/salihtutun" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="Follow on GitHub">
-              Follow on GitHub
-            </a>
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-gradient-orb orb-1" aria-hidden="true"></div>
+      <div class="hero-gradient-orb orb-2" aria-hidden="true"></div>
+
+      <div class="hero-layout">
+        <div class="container hero-container">
+          <div class="hero-content">
+            <p class="hero-eyebrow">WashU Olin · Cobsmind</p>
+            <h1 class="hero-name">Salih Tutun, PhD</h1>
+            <p class="hero-role">
+              Senior Lecturer in Data Analytics · Olin Business School, WashU · Co-Founder, Cobsmind / dnb analytics
+            </p>
+            <p class="hero-tagline">Understanding human behavior through <em>explainable AI</em></p>
+            <p class="hero-subtitle">
+              I design human-centered AI systems that make behavior, health risk, and business decisions clearer — for research, teaching, and real organizations.
+            </p>
+            <div class="hero-buttons">
+              <a href="#publications" class="btn btn-primary">
+                <span class="btn-audience">Researchers</span>
+                Research &amp; publications
+              </a>
+              <a href="courses/" class="btn btn-secondary">
+                <span class="btn-audience">Students</span>
+                Courses
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                <span class="btn-audience">Companies</span>
+                Contact / collaborate
+              </a>
+            </div>
           </div>
         </div>
-        
-        <div class="hero-visual">
-          <!-- Glassmorphic Info Card -->
-          <div class="profile-card">
-            <div class="profile-card-header">
-              <div class="profile-avatar-container">
-                <img src="profile.png" alt="Salih Tutun, PhD" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-              </div>
-              <div style="text-align: right;">
-                <span class="tech-tag" style="background: rgba(6, 182, 212, 0.1); color: var(--accent-secondary); font-weight: 600;">WashU Faculty</span>
-              </div>
-            </div>
-            
-            <div class="profile-card-details">
-              <h3>Salih Tutun, PhD</h3>
-              <p>Data Analytics & Deep Learning Specialist</p>
-              <div class="profile-tech-stack">
-                <span class="tech-tag">Explainable AI</span>
-                <span class="tech-tag">Network Science</span>
-                <span class="tech-tag">Olin Business School</span>
-              </div>
-            </div>
-            
-            <div class="profile-card-stats">
-              <div class="stat-item">
-                <div class="stat-val">15+</div>
-                <div class="stat-lbl">Papers</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-val">4x</div>
-                <div class="stat-lbl">Reid Awards</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-val">Gold</div>
-                <div class="stat-lbl">IISE Cup</div>
-              </div>
-            </div>
+
+        <div class="hero-visual" aria-hidden="false">
+          <div class="hero-photo-plane">
+            <img src="profile.png" alt="Salih Tutun, PhD" width="720" height="900" decoding="async">
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Credibility strip sits just below the first viewport -->
+    <div class="credibility-strip" aria-label="Selected honors">
+      <div class="container credibility-strip-inner">
+        <div class="cred-item">
+          <span class="cred-val">4×</span>
+          <span class="cred-lbl">Reid Teaching Awards</span>
+        </div>
+        <div class="cred-item">
+          <span class="cred-val">2024</span>
+          <span class="cred-lbl">Olin Research Award</span>
+        </div>
+        <div class="cred-item">
+          <span class="cred-val">Gold</span>
+          <span class="cred-lbl">IISE Cup (MDScan)</span>
+        </div>
+        <div class="cred-item">
+          <span class="cred-val">Runner-up</span>
+          <span class="cred-lbl">INFORMS Data Mining 2024</span>
+        </div>
+      </div>
+    </div>
 
     <!-- ==========================================================================
          ABOUT ME SECTION
          ========================================================================== -->
     <section class="section container reveal" id="about">
       <div class="section-header">
-        <h2 class="section-title">Academic & Professional Profile</h2>
-        <p class="section-subtitle">Blending complex system frameworks with practical mental diagnostics and organizational intelligence.</p>
+        <h2 class="section-title">Who I work with</h2>
+        <p class="section-subtitle">One profile for researchers, students, and organizations — explainable AI grounded in networks and human behavior.</p>
       </div>
       
       <div class="about-grid">
         <div class="about-text">
           <p>
-            I specialize in developing machine learning systems, psycho-social risk management methods, and computational social science designs. My ultimate research goal is to understand human behaviors through networked systems.
+            I build machine learning and networked systems that help people understand psycho-social risk, clinical signals, and organizational decisions. The through-line is <strong>explainable, human-centered AI</strong> — models you can interrogate, not black boxes.
           </p>
           <p>
-            As a faculty member at the Olin Business School, <strong>Washington University in St. Louis (WashU)</strong> and the co-founder of <strong>dnb analytics / COBSMIND AI</strong>, I aim to implement human-centered AI that provides explainable insights to solve business and social crises.
+            As <strong>Senior Lecturer in Data Analytics</strong> at the Olin Business School, <strong>Washington University in St. Louis</strong>, I teach deep learning, agentic AI, and data science. As co-founder of <strong>dnb analytics / Cobsmind AI</strong>, I turn those methods into platforms for assessment, screening, and workforce intelligence.
           </p>
           <p>
-            I am a four-time recipient of the Olin Business School's **Reid Teaching Award** (2021, 2022, 2023, 2024), and was honored with the **2024 Olin Research Award** for emergency resource optimization studies. I also serve as a grant reviewer for the National Science Foundation (NSF) and a book editor for Elsevier.
+            Recognition includes four Olin <strong>Reid Teaching Awards</strong> (2021–2023), the <strong>2024 Olin Research Award</strong>, Gold at the <strong>2023 IISE Cup</strong> (MDScan), and Runner-up in the <strong>INFORMS 2024 Data Mining Best Paper Competition</strong>. I also serve as an NSF grant reviewer and an Elsevier book editor.
           </p>
         </div>
         
         <div class="about-stats-grid">
           <div class="about-stat-card">
-            <div class="about-stat-icon">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            <div class="about-stat-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
             </div>
-            <div class="about-stat-number">4x</div>
-            <div class="about-stat-label">Reid Teaching Awards</div>
+            <div class="about-stat-number">Students</div>
+            <div class="about-stat-label">Agentic AI, deep learning, Python &amp; analytics at Olin</div>
           </div>
           
           <div class="about-stat-card">
-            <div class="about-stat-icon">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a2 2 0 10-2 2h2zm0 13H4a2 2 0 01-2-2V5a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2h-8z" />
+            <div class="about-stat-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
               </svg>
             </div>
-            <div class="about-stat-number">Gold</div>
-            <div class="about-stat-label">IISE Cup (MDScan)</div>
+            <div class="about-stat-number">Research</div>
+            <div class="about-stat-label">NEPAR, MDScan, emergency &amp; mental-health XAI</div>
+          </div>
+
+          <div class="about-stat-card">
+            <div class="about-stat-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <div class="about-stat-number">Industry</div>
+            <div class="about-stat-label">Cobsmind / KAEN and applied AI partnerships</div>
+          </div>
+
+          <div class="about-stat-card">
+            <div class="about-stat-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <div class="about-stat-number">Honors</div>
+            <div class="about-stat-label">4× Reid · Olin Research · IISE Gold · INFORMS</div>
           </div>
         </div>
       </div>
@@ -229,13 +296,13 @@
           <div class="timeline-content">
             <div class="timeline-header">
               <div>
-                <h3 class="timeline-title">Faculty / Lecturer in Data Analytics</h3>
-                <span class="timeline-org">Washington University in St. Louis</span>
+                <h3 class="timeline-title">Senior Lecturer in Data Analytics</h3>
+                <span class="timeline-org">Olin Business School, Washington University in St. Louis</span>
               </div>
               <span class="timeline-date">Jan 2020 – Present</span>
             </div>
             <div class="timeline-body">
-              <p>Faculty member at the Olin Business School teaching core data science, deep learning, and operations management modules while executing research inside human-in-the-loop AI systems.</p>
+              <p>Teach agentic AI, deep learning, Python/data science, and related analytics courses while researching human-in-the-loop and explainable AI systems for business and health.</p>
             </div>
           </div>
         </div>
@@ -303,38 +370,29 @@
       </div>
       
       <div class="edu-grid">
-        <!-- Degree 1 -->
         <div class="edu-card">
-          <div class="edu-icon">🎓</div>
           <h3 class="edu-degree">Doctor of Philosophy (PhD)</h3>
-          <p class="edu-school">Industrial & Systems Engineering</p>
-          <p style="color: var(--text-secondary); font-size: 0.85rem;">SUNY Binghamton</p>
+          <p class="edu-school">Industrial &amp; Systems Engineering</p>
+          <p class="edu-institution">State University of New York (SUNY) at Binghamton</p>
           <div class="edu-meta">
-            <span>GPA: 3.81 / 4.00</span>
             <span>2013 – 2018</span>
           </div>
         </div>
-        
-        <!-- Degree 2 -->
+
         <div class="edu-card">
-          <div class="edu-icon">📜</div>
           <h3 class="edu-degree">Master of Science (M.Sc.)</h3>
           <p class="edu-school">Industrial Engineering</p>
-          <p style="color: var(--text-secondary); font-size: 0.85rem;">Erciyes University</p>
+          <p class="edu-institution">Erciyes University</p>
           <div class="edu-meta">
-            <span>GPA: 3.13 / 4.00</span>
             <span>2010 – 2012</span>
           </div>
         </div>
-        
-        <!-- Degree 3 -->
+
         <div class="edu-card">
-          <div class="edu-icon">🏛️</div>
           <h3 class="edu-degree">Bachelor of Science (B.Sc.)</h3>
           <p class="edu-school">Industrial Engineering</p>
-          <p style="color: var(--text-secondary); font-size: 0.85rem;">Sakarya University</p>
+          <p class="edu-institution">Sakarya University</p>
           <div class="edu-meta">
-            <span>GPA: 3.25 / 4.00</span>
             <span>2006 – 2010</span>
           </div>
         </div>
@@ -556,203 +614,147 @@
       </div>
       
       <div class="pub-list">
-        <!-- Pub 1 -->
         <div class="pub-card">
-          <h3 class="pub-title">Explainable artificial intelligence for mental disorder screening: A computational design science approach</h3>
+          <h3 class="pub-title">Explainable Artificial Intelligence for Mental Disorder Screening: A Computational Design Science Approach</h3>
           <p class="pub-authors">
-            <span class="me">Salih Tutun</span>, Mohammad T. Khasawneh, and collaborators.
+            <span class="me">Salih Tutun</span>, Kazim Topuz, Ali Tosyali, Anol Bhattacherjee, and Gorden Li.
           </p>
           <div class="pub-meta">
             <span class="pub-journal">Journal of Management Information Systems (JMIS)</span>
             <span class="pub-year">2024</span>
-            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub1')">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              Cite
-            </button>
-            <a href="https://doi.org/10.1080/07421222.2024.2340578" target="_blank" rel="noopener noreferrer" class="pub-link">
-              View DOI
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
+            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub1')" type="button">Cite</button>
+            <a href="https://doi.org/10.1080/07421222.2024.2415771" target="_blank" rel="noopener noreferrer" class="pub-link">View DOI</a>
           </div>
           <div class="citation-drawer" id="cite-pub1">
             <div class="citation-header">
               <span>BibTeX Reference</span>
-              <button class="btn-copy-cite" onclick="copyCitation('cite-pub1-text', this)">Copy</button>
+              <button class="btn-copy-cite" onclick="copyCitation('cite-pub1-text', this)" type="button">Copy</button>
             </div>
             <pre id="cite-pub1-text">@article{tutun2024explainable,
-  title={Explainable artificial intelligence for mental disorder screening: A computational design science approach},
-  author={Tutun, Salih and Khasawneh, Mohammad T. and others},
+  title={Explainable Artificial Intelligence for Mental Disorder Screening: A Computational Design Science Approach},
+  author={Tutun, Salih and Topuz, Kazim and Tosyali, Ali and Bhattacherjee, Anol and Li, Gorden},
   journal={Journal of Management Information Systems},
   volume={41},
-  number={2},
-  pages={450--485},
+  number={4},
+  pages={958--981},
   year={2024},
-  publisher={Taylor \& Francis},
-  doi={10.1080/07421222.2024.2340578}
+  doi={10.1080/07421222.2024.2415771}
 }</pre>
           </div>
         </div>
 
-        <!-- Pub 2 -->
         <div class="pub-card">
           <h3 class="pub-title">Management of Resource Sharing in Emergency Response Using Data-driven Analytics</h3>
           <p class="pub-authors">
-            Collaborative research featuring <span class="me">Salih Tutun</span>.
+            Jifan Zhang, <span class="me">Salih Tutun</span>, Samira Fazel Anvaryazdi, Mohammadhossein Amini, Durai Sundaramoorthi, and Hema Sundaramoorthi.
           </p>
           <div class="pub-meta">
-            <span class="pub-journal">Annals of Operations Research (ANOR)</span>
+            <span class="pub-journal">Annals of Operations Research</span>
             <span class="pub-year">2024</span>
-            <span style="color: var(--accent-success); font-weight: 600; font-size: 0.8rem; margin-right: auto; padding-left: 8px;">Olin Research Award Winner</span>
-            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub2')">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              Cite
-            </button>
-            <a href="https://doi.org/10.1007/s10479-024-05822-4" target="_blank" rel="noopener noreferrer" class="pub-link">
-              View DOI
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
+            <span class="pub-award">Olin Research Award</span>
+            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub2')" type="button">Cite</button>
+            <a href="https://doi.org/10.1007/s10479-023-05702-x" target="_blank" rel="noopener noreferrer" class="pub-link">View DOI</a>
           </div>
           <div class="citation-drawer" id="cite-pub2">
             <div class="citation-header">
               <span>BibTeX Reference</span>
-              <button class="btn-copy-cite" onclick="copyCitation('cite-pub2-text', this)">Copy</button>
+              <button class="btn-copy-cite" onclick="copyCitation('cite-pub2-text', this)" type="button">Copy</button>
             </div>
-            <pre id="cite-pub2-text">@article{tutun2024management,
-  title={Management of Resource Sharing in Emergency Response Using Data-driven Analytics},
-  author={Tutun, Salih and others},
+            <pre id="cite-pub2-text">@article{zhang2024management,
+  title={Management of resource sharing in emergency response using data-driven analytics},
+  author={Zhang, Jifan and Tutun, Salih and Anvaryazdi, Samira Fazel and Amini, Mohammadhossein and Sundaramoorthi, Durai and Sundaramoorthi, Hema},
   journal={Annals of Operations Research},
+  volume={339},
+  pages={663--692},
   year={2024},
-  publisher={Springer},
-  doi={10.1007/s10479-024-05822-4}
-}</pre>
-          </div>
-        </div>
-        
-        <!-- Pub 3 -->
-        <div class="pub-card">
-          <h3 class="pub-title">A responsible AI framework for mitigating the ramifications of the organ donation crisis</h3>
-          <p class="pub-authors">
-            Collaborative study including <span class="me">Salih Tutun</span>.
-          </p>
-          <div class="pub-meta">
-            <span class="pub-journal">Information Systems Frontiers (ISF)</span>
-            <span class="pub-year">2023</span>
-            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub3')">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              Cite
-            </button>
-            <a href="https://doi.org/10.1007/s10796-023-10423-0" target="_blank" rel="noopener noreferrer" class="pub-link">
-              View DOI
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
-          </div>
-          <div class="citation-drawer" id="cite-pub3">
-            <div class="citation-header">
-              <span>BibTeX Reference</span>
-              <button class="btn-copy-cite" onclick="copyCitation('cite-pub3-text', this)">Copy</button>
-            </div>
-            <pre id="cite-pub3-text">@article{tutun2023responsible,
-  title={A responsible AI framework for mitigating the ramifications of the organ donation crisis},
-  author={Tutun, Salih and others},
-  journal={Information Systems Frontiers},
-  pages={1--22},
-  year={2023},
-  publisher={Springer},
-  doi={10.1007/s10796-023-10423-0}
-}</pre>
-          </div>
-        </div>
-        
-        <!-- Pub 4 -->
-        <div class="pub-card">
-          <h3 class="pub-title">Digital transformation to mitigate emergency situations: increasing opioid overdose survival rates through explainable artificial intelligence</h3>
-          <p class="pub-authors">
-            <span class="me">Salih Tutun</span> and co-authors.
-          </p>
-          <div class="pub-meta">
-            <span class="pub-journal">Industrial Management & Data Systems</span>
-            <span class="pub-year">2023</span>
-            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub4')">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              Cite
-            </button>
-            <a href="https://doi.org/10.1108/IMDS-03-2023-0186" target="_blank" rel="noopener noreferrer" class="pub-link">
-              View DOI
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
-          </div>
-          <div class="citation-drawer" id="cite-pub4">
-            <div class="citation-header">
-              <span>BibTeX Reference</span>
-              <button class="btn-copy-cite" onclick="copyCitation('cite-pub4-text', this)">Copy</button>
-            </div>
-            <pre id="cite-pub4-text">@article{tutun2023digital,
-  title={Digital transformation to mitigate emergency situations: increasing opioid overdose survival rates through explainable artificial intelligence},
-  author={Tutun, Salih and others},
-  journal={Industrial Management \& Data Systems},
-  volume={123},
-  number={10},
-  pages={2150--2175},
-  year={2023},
-  publisher={Emerald Publishing Limited},
-  doi={10.1108/IMDS-03-2023-0186}
+  doi={10.1007/s10479-023-05702-x}
 }</pre>
           </div>
         </div>
 
-        <!-- Pub 5 -->
         <div class="pub-card">
-          <h3 class="pub-title">An AI-based Decision Support System for Predicting Mental Health Disorders</h3>
+          <h3 class="pub-title">A Responsible AI Framework for Mitigating the Ramifications of the Organ Donation Crisis</h3>
           <p class="pub-authors">
-            <span class="me">Salih Tutun</span>, Mohammad T. Khasawneh, and collaborators.
+            <span class="me">Salih Tutun</span>, Antoine Harfouche, Abdullah Albizri, Marina E. Johnson, and Haiyue He.
           </p>
           <div class="pub-meta">
             <span class="pub-journal">Information Systems Frontiers</span>
             <span class="pub-year">2023</span>
-            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub5')">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              Cite
-            </button>
-            <a href="https://doi.org/10.1007/s10796-022-10282-3" target="_blank" rel="noopener noreferrer" class="pub-link">
-              View DOI
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
+            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub3')" type="button">Cite</button>
+            <a href="https://doi.org/10.1007/s10796-022-10340-y" target="_blank" rel="noopener noreferrer" class="pub-link">View DOI</a>
+          </div>
+          <div class="citation-drawer" id="cite-pub3">
+            <div class="citation-header">
+              <span>BibTeX Reference</span>
+              <button class="btn-copy-cite" onclick="copyCitation('cite-pub3-text', this)" type="button">Copy</button>
+            </div>
+            <pre id="cite-pub3-text">@article{tutun2023responsible,
+  title={A Responsible AI Framework for Mitigating the Ramifications of the Organ Donation Crisis},
+  author={Tutun, Salih and Harfouche, Antoine and Albizri, Abdullah and Johnson, Marina E. and He, Haiyue},
+  journal={Information Systems Frontiers},
+  volume={25},
+  number={6},
+  pages={2301--2316},
+  year={2023},
+  doi={10.1007/s10796-022-10340-y}
+}</pre>
+          </div>
+        </div>
+
+        <div class="pub-card">
+          <h3 class="pub-title">Digital transformation to mitigate emergency situations: increasing opioid overdose survival rates through explainable artificial intelligence</h3>
+          <p class="pub-authors">
+            Marina Johnson, Abdullah Albizri, Antoine Harfouche, and <span class="me">Salih Tutun</span>.
+          </p>
+          <div class="pub-meta">
+            <span class="pub-journal">Industrial Management &amp; Data Systems</span>
+            <span class="pub-year">2023</span>
+            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub4')" type="button">Cite</button>
+            <a href="https://doi.org/10.1108/IMDS-04-2021-0248" target="_blank" rel="noopener noreferrer" class="pub-link">View DOI</a>
+          </div>
+          <div class="citation-drawer" id="cite-pub4">
+            <div class="citation-header">
+              <span>BibTeX Reference</span>
+              <button class="btn-copy-cite" onclick="copyCitation('cite-pub4-text', this)" type="button">Copy</button>
+            </div>
+            <pre id="cite-pub4-text">@article{johnson2023digital,
+  title={Digital transformation to mitigate emergency situations: increasing opioid overdose survival rates through explainable artificial intelligence},
+  author={Johnson, Marina and Albizri, Abdullah and Harfouche, Antoine and Tutun, Salih},
+  journal={Industrial Management \& Data Systems},
+  volume={123},
+  number={1},
+  pages={324--344},
+  year={2023},
+  doi={10.1108/IMDS-04-2021-0248}
+}</pre>
+          </div>
+        </div>
+
+        <div class="pub-card">
+          <h3 class="pub-title">An AI-based Decision Support System for Predicting Mental Health Disorders</h3>
+          <p class="pub-authors">
+            <span class="me">Salih Tutun</span>, Marina E. Johnson, Abdulaziz Ahmed, Abdullah Albizri, Sedat Irgil, Ilker Yesilkaya, Esma Nur Ucar, Tanalp Sengun, and Antoine Harfouche.
+          </p>
+          <div class="pub-meta">
+            <span class="pub-journal">Information Systems Frontiers</span>
+            <span class="pub-year">2023</span>
+            <button class="pub-cite-btn" onclick="toggleCitation('cite-pub5')" type="button">Cite</button>
+            <a href="https://doi.org/10.1007/s10796-022-10282-5" target="_blank" rel="noopener noreferrer" class="pub-link">View DOI</a>
           </div>
           <div class="citation-drawer" id="cite-pub5">
             <div class="citation-header">
               <span>BibTeX Reference</span>
-              <button class="btn-copy-cite" onclick="copyCitation('cite-pub5-text', this)">Copy</button>
+              <button class="btn-copy-cite" onclick="copyCitation('cite-pub5-text', this)" type="button">Copy</button>
             </div>
             <pre id="cite-pub5-text">@article{tutun2023aibased,
   title={An AI-based Decision Support System for Predicting Mental Health Disorders},
-  author={Tutun, Salih and Khasawneh, Mohammad T. and others},
+  author={Tutun, Salih and Johnson, Marina E. and Ahmed, Abdulaziz and Albizri, Abdullah and Irgil, Sedat and Yesilkaya, Ilker and Ucar, Esma Nur and Sengun, Tanalp and Harfouche, Antoine},
   journal={Information Systems Frontiers},
   volume={25},
   number={3},
-  pages={1205--1225},
+  pages={1261--1276},
   year={2023},
-  publisher={Springer},
-  doi={10.1007/s10796-022-10282-3}
+  doi={10.1007/s10796-022-10282-5}
 }</pre>
           </div>
         </div>
@@ -765,7 +767,7 @@
     <section class="section container reveal" id="contact">
       <div class="contact-card">
         <h2 class="contact-title">Connect & Collaborate</h2>
-        <p class="contact-desc">Feel free to reach out for academic research inquires, business collaborations, or speaker engagements.</p>
+        <p class="contact-desc">Reach out for research collaborations, student questions, industry partnerships, or speaking engagements.</p>
         
         <div class="contact-email-box">
           <span class="contact-email">salihtutun@wustl.edu</span>
@@ -790,7 +792,7 @@
             🆔
           </a>
           <!-- LinkedIn Link -->
-          <a href="https://www.linkedin.com/in/salihtutun" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Profile">
+          <a href="https://www.linkedin.com/in/drsalihtutun" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Profile">
             in
           </a>
         </div>
